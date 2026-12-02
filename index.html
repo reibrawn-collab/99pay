@@ -3,27 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reserva 99Pay</title>
+<title>Minha Reserva 99Pay</title>
 
 <style>
 body{
 font-family:Arial,sans-serif;
+background:#f3f5f7;
 margin:0;
 padding:15px;
-background:#f4f6f8;
-}
-
-.container{
-max-width:600px;
-margin:auto;
 }
 
 .card{
-background:white;
+background:#fff;
 padding:15px;
-border-radius:15px;
 margin-bottom:15px;
-box-shadow:0 2px 10px rgba(0,0,0,.1);
+border-radius:15px;
+box-shadow:0 2px 8px rgba(0,0,0,.10);
 }
 
 h1{
@@ -32,100 +27,299 @@ color:#00a650;
 }
 
 .total{
-font-size:36px;
+font-size:34px;
 font-weight:bold;
-text-align:center;
 color:#00a650;
-}
-
-.progress{
-background:#ddd;
-height:25px;
-border-radius:20px;
-overflow:hidden;
-margin-top:10px;
-}
-
-.progress-bar{
-height:100%;
-background:#00a650;
-width:0%;
+text-align:center;
 }
 
 button{
 width:100%;
 padding:12px;
+margin-top:8px;
 border:none;
 border-radius:10px;
-margin-top:8px;
-font-size:16px;
 color:white;
+font-size:16px;
 cursor:pointer;
 }
 
-.verde{background:#00a650;}
-.azul{background:#1976d2;}
-.vermelho{background:#d32f2f;}
+.green{background:#00a650;}
+.blue{background:#1976d2;}
+.red{background:#d32f2f;}
 
-input,select{
+input{
 width:100%;
 padding:10px;
 border:1px solid #ccc;
 border-radius:8px;
-margin-top:5px;
 box-sizing:border-box;
 }
 
+.progress{
+height:24px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.bar{
+height:100%;
+background:#00a650;
+width:0%;
+}
+
+small{
+color:#666;
+}
+
 li{
-margin-bottom:6px;
+margin-bottom:8px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-
 <h1>💰 Reserva 99Pay</h1>
 
 <div class="card">
 
-<div>Total acumulado</div>
-<div class="total" id="total">R$ 0,00</div>
+<div id="alerta"></div>
 
 </div>
 
 <div class="card">
 
-<label>Meta:</label>
+<div>Total Acumulado</div>
 
-<select id="meta" onchange="salvarMeta()">
-<option value="1000">R$ 1.000</option>
-<option value="5000" selected>R$ 5.000</option>
-<option value="10000">R$ 10.000</option>
-<option value="20000">R$ 20.000</option>
-</select>
+<div class="total" id="total">
+R$ 0,00
+</div>
 
-<div id="textoMeta"></div>
+</div>
+
+<div class="card">
+
+<label>Meta (R$)</label>
+
+<input id="meta" type="number" value="5000">
 
 <div class="progress">
-<div class="progress-bar" id="barra"></div>
+<div id="bar" class="bar"></div>
 </div>
+
+<p id="faltam"></p>
 
 </div>
 
 <div class="card">
 
-<button class="verde" onclick="adicionar(50)">
+<button class="green" onclick="depositar50()">
 ✅ Depositei R$ 50
 </button>
 
 <hr>
 
-<label>Outro valor:</label>
+<input
+type="number"
+step="0.01"
+placeholder="Outro valor"
+id="valor">
 
-<input type="number" id="valor" step="0.01">
+<button class="blue" onclick="depositarOutro()">
+➕ Adicionar Valor
+</button>
 
-<button class="azul" onclick="adicionarPersonalizado()">
-Adicionar Valor
-</button
+</div>
+
+<div class="card">
+
+<h3>📈 Projeção</h3>
+
+<p id="projecao"></p>
+
+</div>
+
+<div class="card">
+
+<h3>📋 Histórico</h3>
+
+<ul id="historico"></ul>
+
+</div>
+
+<script>
+
+let dados =
+JSON.parse(localStorage.getItem("rv99")) || [];
+
+function salvar(){
+localStorage.setItem(
+"rv99",
+JSON.stringify(dados)
+);
+}
+
+function moeda(v){
+return v.toLocaleString(
+'pt-BR',
+{
+style:'currency',
+currency:'BRL'
+}
+);
+}
+
+function depositar50(){
+
+dados.push({
+data:new Date().toLocaleDateString('pt-BR'),
+valor:50
+});
+
+salvar();
+atualizar();
+}
+
+function depositarOutro(){
+
+let v =
+parseFloat(
+document.getElementById('valor').value
+);
+
+if(isNaN(v) || v<=0){
+alert('Informe um valor válido');
+return;
+}
+
+dados.push({
+data:new Date().toLocaleDateString('pt-BR'),
+valor:v
+});
+
+document.getElementById('valor').value='';
+
+salvar();
+atualizar();
+}
+
+function excluir(i){
+
+if(confirm('Excluir lançamento?')){
+
+dados.splice(i,1);
+
+salvar();
+
+atualizar();
+}
+}
+
+function mensagemSemana(){
+
+let hoje = new Date().getDay();
+let texto='';
+
+if(hoje===1)
+texto='🔔 Faltam 2 dias para depositar R$ 50';
+
+else if(hoje===2)
+texto='🔔 Falta 1 dia para depositar R$ 50';
+
+else if(hoje===3)
+texto='✅ Hoje é dia de depositar R$ 50';
+
+else
+texto='💪 Continue firme na meta';
+
+document.getElementById('alerta').innerHTML=texto;
+}
+
+function atualizar(){
+
+mensagemSemana();
+
+let total = 0;
+
+dados.forEach(x=>total+=x.valor);
+
+document.getElementById('total')
+.innerHTML = moeda(total);
+
+let meta =
+parseFloat(
+document.getElementById('meta').value
+);
+
+if(!meta) meta=5000;
+
+let perc =
+(total/meta)*100;
+
+if(perc>100) perc=100;
+
+document.getElementById('bar')
+.style.width = perc + '%';
+
+let falta =
+meta-total;
+
+if(falta<0) falta=0;
+
+document.getElementById('faltam')
+.innerHTML =
+'Faltam '+
+moeda(falta)+
+' para a meta';
+
+let lista =
+document.getElementById('historico');
+
+lista.innerHTML='';
+
+dados.slice().reverse().forEach(
+(item,idx)=>{
+
+let real =
+dados.length-1-idx;
+
+let li =
+document.createElement('li');
+
+li.innerHTML =
+item.data+
+' - '+
+moeda(item.valor)+
+' <button style="width:auto;background:red;padding:4px 8px;border-radius:4px;" onclick="excluir('+real+')">X</button>';
+
+lista.appendChild(li);
+});
+
+let semanas = 52;
+
+let previsto =
+total + (semanas*50);
+
+document.getElementById('projecao')
+.innerHTML =
+'Mantendo R$ 50 por semana você pode chegar a aproximadamente <b>'
++ moeda(previsto)
++ '</b>.';
+}
+
+document
+.getElementById('meta')
+.addEventListener(
+'input',
+atualizar
+);
+
+atualizar();
+
+</script>
+
+</body>
+</html>
