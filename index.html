@@ -3,452 +3,938 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>99Pay Investidor</title>
-
+<title>99Pay Investidor Pro</title>
 <style>
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#f2f4f7;
-}
+  :root {
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --text: #1c1e21;
+    --text-sec: #65676b;
+    --border: #e4e6eb;
+    --primary: #00a650;
+    --primary-dark: #008540;
+    --yellow: #ffce00;
+    --blue: #1976d2;
+    --orange: #f57c00;
+    --red: #d32f2f;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
 
-.container{
-max-width:700px;
-margin:auto;
-padding:15px;
-}
+  body.dark {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --text: #f5f5f5;
+    --text-sec: #a0a0a0;
+    --border: #2c2c2c;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
 
-.card{
-background:#fff;
-border-radius:15px;
-padding:15px;
-margin-bottom:15px;
-box-shadow:0 2px 8px rgba(0,0,0,.1);
-}
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
 
-h1{
-margin:0;
-text-align:center;
-color:#00a650;
-}
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+    padding-bottom: 30px;
+  }
 
-.valor{
-font-size:38px;
-font-weight:bold;
-text-align:center;
-color:#00a650;
-}
+  .container {
+    max-width: 680px;
+    margin: auto;
+    padding: 15px;
+  }
 
-.alerta{
-font-size:18px;
-font-weight:bold;
-text-align:center;
-}
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #00a650, #007a3d);
+    color: white;
+    padding: 18px 20px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    box-shadow: var(--shadow);
+  }
 
-input,select{
-width:100%;
-padding:12px;
-border:1px solid #ccc;
-border-radius:8px;
-box-sizing:border-box;
-margin-top:5px;
-}
+  .header h1 {
+    margin: 0;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-button{
-width:100%;
-padding:12px;
-border:none;
-border-radius:10px;
-margin-top:8px;
-font-size:16px;
-color:white;
-cursor:pointer;
-}
+  .header span.tag {
+    background: #ffce00;
+    color: #111;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
 
-.verde{background:#00a650;}
-.azul{background:#1976d2;}
-.laranja{background:#f57c00;}
-.vermelho{background:#d32f2f;}
+  .btn-theme {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-.progress{
-height:25px;
-background:#ddd;
-border-radius:20px;
-overflow:hidden;
-margin-top:10px;
-}
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
 
-.barra{
-height:100%;
-width:0%;
-background:#00a650;
-}
+  .card-title {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
 
-.badge{
-display:inline-block;
-padding:6px 10px;
-border-radius:15px;
-background:#00a650;
-color:white;
-font-size:12px;
-margin:3px;
-}
+  .alerta-box {
+    background: rgba(0, 166, 80, 0.12);
+    border-left: 5px solid var(--primary);
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    text-align: center;
+  }
 
-table{
-width:100%;
-border-collapse:collapse;
-}
+  .saldo-label {
+    font-size: 13px;
+    color: var(--text-sec);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    margin: 0;
+  }
 
-td{
-padding:6px;
-border-bottom:1px solid #eee;
-}
+  .valor-principal {
+    font-size: 40px;
+    font-weight: 800;
+    text-align: center;
+    color: var(--primary);
+    margin: 6px 0;
+  }
+
+  .rendimento-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .pill {
+    background: var(--bg);
+    padding: 8px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .pill small {
+    display: block;
+    font-size: 11px;
+    color: var(--text-sec);
+  }
+
+  .pill strong {
+    font-size: 13px;
+    color: var(--primary);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    margin-top: 6px;
+  }
+
+  input:focus, select:focus {
+    outline: 2px solid var(--primary);
+    border-color: transparent;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .verde { background: var(--primary); }
+  .azul { background: var(--blue); }
+  .laranja { background: var(--orange); }
+  .vermelho { background: var(--red); }
+  .cinza { background: #555; }
+
+  .progress-wrap {
+    margin-top: 12px;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .progress {
+    height: 22px;
+    background: var(--bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .barra {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00a650, #2ecc71);
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 8px;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    text-align: center;
+  }
+
+  .stat-box {
+    background: var(--bg);
+    padding: 12px 8px;
+    border-radius: 12px;
+  }
+
+  .stat-box span {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .stat-box small {
+    font-size: 11px;
+    color: var(--text-sec);
+  }
+
+  .badges-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--text-sec);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    opacity: 0.5;
+  }
+
+  .badge.desbloqueada {
+    background: rgba(0, 166, 80, 0.15);
+    color: var(--primary);
+    border-color: var(--primary);
+    opacity: 1;
+  }
+
+  canvas {
+    width: 100%;
+    height: 160px;
+    display: block;
+  }
+
+  .historico-lista {
+    max-height: 320px;
+    overflow-y: auto;
+  }
+
+  .item-hist {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .item-hist:last-child {
+    border-bottom: none;
+  }
+
+  .item-info strong {
+    display: block;
+    font-size: 15px;
+  }
+
+  .item-info small {
+    color: var(--text-sec);
+    font-size: 12px;
+  }
+
+  .valor-pos { color: var(--primary); }
+  .valor-neg { color: var(--red); }
+
+  .btn-del {
+    background: rgba(211, 47, 47, 0.12);
+    color: var(--red);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    z-index: 999;
+  }
+
+  .toast.show {
+    opacity: 1;
+  }
 </style>
 </head>
 <body>
 
 <div class="container">
 
-<div class="card">
-<h1>💰 Reserva 99Pay</h1>
+  <!-- Cabeçalho -->
+  <div class="header">
+    <div>
+      <h1>💰 Reserva 99Pay <span class="tag">110% CDI</span></h1>
+    </div>
+    <button class="btn-theme" onclick="alternarTema()" title="Alternar Tema" id="btnTema">🌙</button>
+  </div>
+
+  <!-- Alerta Semanal -->
+  <div class="card" style="padding: 12px;">
+    <div id="alerta" class="alerta-box"></div>
+  </div>
+
+  <!-- Saldo e Rendimento -->
+  <div class="card">
+    <p class="saldo-label">Patrimônio Acumulado</p>
+    <div id="total" class="valor-principal">R$ 0,00</div>
+
+    <div class="rendimento-pills">
+      <div class="pill">
+        <small>Rende / Dia útil</small>
+        <strong id="rendDia">R$ 0,00</strong>
+      </div>
+      <div class="pill">
+        <small>Rende / Mês (~)</small>
+        <strong id="rendMes">R$ 0,00</strong>
+      </div>
+      <div class="pill">
+        <small>Rende / Ano (~)</small>
+        <strong id="rendAno">R$ 0,00</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aporte Rápido e Personalizado -->
+  <div class="card">
+    <div class="card-title">⚡ Novo Lançamento</div>
+
+    <button class="btn verde" style="margin-top:0; font-size: 17px;" onclick="depositar50()">
+      ✅ Depositei R$ 50,00 Hoje
+    </button>
+
+    <div class="grid-2" style="margin-top: 8px;">
+      <div>
+        <input id="valor" type="number" step="0.01" placeholder="Valor (R$)">
+      </div>
+      <div>
+        <select id="tipo">
+          <option value="entrada">➕ Depósito / Rendimento</option>
+          <option value="saida">➖ Retirada</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <input id="obs" type="text" placeholder="Obs: Ex: Sobra semanal">
+      </div>
+      <div>
+        <input id="dataManual" type="date">
+      </div>
+    </div>
+
+    <button class="btn azul" onclick="adicionarValor()">
+      💾 Registrar Lançamento
+    </button>
+  </div>
+
+  <!-- Meta Financeira -->
+  <div class="card">
+    <div class="card-title">
+      <span>🎯 Meta Financeira</span>
+      <span id="percTexto" style="color: var(--primary);">0%</span>
+    </div>
+
+    <div class="grid-2">
+      <select id="metaSelect" onchange="mudarMetaSelect()">
+        <option value="1000">R$ 1.000,00</option>
+        <option value="2500">R$ 2.500,00</option>
+        <option value="5000" selected>R$ 5.000,00 (Teto 110% CDI)</option>
+        <option value="10000">R$ 10.000,00</option>
+        <option value="20000">R$ 20.000,00</option>
+        <option value="custom">✏️ Meta Personalizada...</option>
+      </select>
+      <input type="number" id="metaCustom" placeholder="Digite a meta" style="display:none;" onchange="salvarMetaCustom()">
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress">
+        <div id="barra" class="barra"></div>
+      </div>
+      <div class="progress-info" style="margin-top: 8px;">
+        <span id="faltam">Faltam R$ 0,00</span>
+        <span id="previsaoMeta" style="color: var(--text-sec);"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráfico de Evolução -->
+  <div class="card">
+    <div class="card-title">📊 Evolução do Saldo</div>
+    <canvas id="grafico"></canvas>
+  </div>
+
+  <!-- Projeção Inteligente -->
+  <div class="card">
+    <div class="card-title">
+      <span>📈 Simulador 1 Ano (52 semanas)</span>
+      <span style="font-size:12px; color:var(--text-sec);">CDI ~13,15% a.a.</span>
+    </div>
+    <div id="projecao" style="font-size: 14px; line-height: 1.5;"></div>
+  </div>
+
+  <!-- Estatísticas -->
+  <div class="card">
+    <div class="card-title">🔥 Desempenho</div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span id="statQtd">0</span>
+        <small>Aportes</small>
+      </div>
+      <div class="stat-box">
+        <span id="statMedia">R$ 0</span>
+        <small>Média / Aporte</small>
+      </div>
+      <div class="stat-box">
+        <span id="statMaior">R$ 0</span>
+        <small>Maior Aporte</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conquistas -->
+  <div class="card">
+    <div class="card-title">🏆 Conquistas Desbloqueadas</div>
+    <div id="conquistas" class="badges-wrap"></div>
+  </div>
+
+  <!-- Histórico -->
+  <div class="card">
+    <div class="card-title">
+      <span>📋 Histórico de Movimentações</span>
+      <small id="totalRegistros" style="color:var(--text-sec);"></small>
+    </div>
+    <div id="historico" class="historico-lista"></div>
+  </div>
+
+  <!-- Backup e Dados -->
+  <div class="card">
+    <div class="card-title">⚙️ Backup e Segurança</div>
+    <div class="grid-2">
+      <button class="btn laranja" style="margin-top:0;" onclick="exportarArquivo()">
+        📥 Baixar Backup
+      </button>
+      <button class="btn cinza" style="margin-top:0;" onclick="document.getElementById('importFile').click()">
+        📤 Restaurar Backup
+      </button>
+    </div>
+    <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importarArquivo(event)">
+
+    <button class="btn vermelho" onclick="limparTudo()">
+      🗑 Zerar Todos os Dados
+    </button>
+  </div>
+
 </div>
 
-<div class="card">
-<div id="alerta" class="alerta"></div>
-</div>
-
-<div class="card">
-<p>Total Acumulado</p>
-<div id="total" class="valor">R$ 0,00</div>
-</div>
-
-<div class="card">
-<p>Meta Financeira</p>
-
-<select id="meta">
-<option value="1000">R$ 1.000</option>
-<option value="2500">R$ 2.500</option>
-<option value="5000" selected>R$ 5.000</option>
-<option value="10000">R$ 10.000</option>
-<option value="20000">R$ 20.000</option>
-</select>
-
-<div class="progress">
-<div id="barra" class="barra"></div>
-</div>
-
-<p id="faltam"></p>
-</div>
-
-<div class="card">
-
-<button class="verde" onclick="depositar50()">
-✅ Depositei R$ 50
-</button>
-
-<input id="valor" type="number" step="0.01" placeholder="Outro valor">
-
-<button class="azul" onclick="adicionarValor()">
-➕ Adicionar Valor
-</button>
-
-</div>
-
-<div class="card">
-
-<h3>📈 Projeção</h3>
-
-<div id="projecao"></div>
-
-</div>
-
-<div class="card">
-
-<h3>🔥 Sequência</h3>
-
-<div id="sequencia"></div>
-
-</div>
-
-<div class="card">
-
-<h3>🏆 Conquistas</h3>
-
-<div id="conquistas"></div>
-
-</div>
-
-<div class="card">
-
-<h3>📋 Histórico</h3>
-
-<table id="historico"></table>
-
-</div>
-
-<div class="card">
-
-<button class="laranja" onclick="exportar()">
-📤 Exportar Backup
-</button>
-
-<button class="vermelho" onclick="limparTudo()">
-🗑 Limpar Tudo
-</button>
-
-</div>
-
-</div>
+<div id="toast" class="toast"></div>
 
 <script>
+// Mantém compatibilidade total com seu histórico anterior ("dados99")
+let dados = JSON.parse(localStorage.getItem("dados99")) || [];
+let metaSalva = Number(localStorage.getItem("meta99")) || 5000;
 
-let dados =
-JSON.parse(localStorage.getItem("dados99")) || [];
+// Taxa base estimada 99Pay (110% do CDI ~ 14.4% a.a. bruto / ~11.8% líquido)
+const TAXA_ANUAL_LIQUIDA = 0.118;
+const TAXA_DIARIA = Math.pow(1 + TAXA_ANUAL_LIQUIDA, 1 / 252) - 1;
+const TAXA_MENSAL = Math.pow(1 + TAXA_ANUAL_LIQUIDA, 1 / 12) - 1;
 
-function salvar(){
-localStorage.setItem(
-"dados99",
-JSON.stringify(dados)
-);
+// Inicializa data de hoje no campo opcional
+document.getElementById("dataManual").valueAsDate = new Date();
+
+// Carrega Tema
+if (localStorage.getItem("tema99") === "dark") {
+  document.body.classList.add("dark");
+  document.getElementById("btnTema").innerText = "☀️";
 }
 
-function moeda(v){
-return v.toLocaleString(
-'pt-BR',
-{
-style:'currency',
-currency:'BRL'
-});
+function alternarTema() {
+  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.contains("dark");
+  localStorage.setItem("tema99", isDark ? "dark" : "light");
+  document.getElementById("btnTema").innerText = isDark ? "☀️" : "🌙";
+  desenharGrafico();
 }
 
-function depositar50(){
+function mostrarToast(msg) {
+  const t = document.getElementById("toast");
+  t.innerText = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2800);
+}
 
-dados.push({
-data:new Date().toLocaleDateString('pt-BR'),
-valor:50
-});
+function salvar() {
+  localStorage.setItem("dados99", JSON.stringify(dados));
+}
 
-salvar();
+function moeda(v) {
+  return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function formatarDataBR(isoDate) {
+  if (!isoDate) return new Date().toLocaleDateString('pt-BR');
+  const [ano, mes, dia] = isoDate.split("-");
+  return `${dia}/${mes}/${ano}`;
+}
+
+function depositar50() {
+  dados.push({
+    data: new Date().toLocaleDateString('pt-BR'),
+    valor: 50,
+    obs: "Aporte semanal padrão"
+  });
+  salvar();
+  atualizar();
+  mostrarToast("✅ + R$ 50,00 adicionados com sucesso!");
+}
+
+function adicionarValor() {
+  let valor = parseFloat(document.getElementById("valor").value);
+  let tipo = document.getElementById("tipo").value;
+  let obs = document.getElementById("obs").value.trim();
+  let dataInput = document.getElementById("dataManual").value;
+
+  if (isNaN(valor) || valor <= 0) {
+    alert("Informe um valor válido maior que zero.");
+    return;
+  }
+
+  if (tipo === "saida") {
+    valor = -Math.abs(valor);
+    if (!obs) obs = "Retirada";
+  } else {
+    if (!obs) obs = "Aporte extra";
+  }
+
+  dados.push({
+    data: formatarDataBR(dataInput),
+    valor: valor,
+    obs: obs
+  });
+
+  document.getElementById("valor").value = "";
+  document.getElementById("obs").value = "";
+  salvar();
+  atualizar();
+  mostrarToast(valor > 0 ? `✅ + ${moeda(valor)} registrado!` : `🔻 ${moeda(valor)} registrado!`);
+}
+
+function excluir(indice) {
+  if (confirm("Deseja realmente excluir este lançamento?")) {
+    dados.splice(indice, 1);
+    salvar();
+    atualizar();
+    mostrarToast("🗑 Lançamento removido.");
+  }
+}
+
+function mensagemSemana() {
+  let dia = new Date().getDay();
+  let hojeStr = new Date().toLocaleDateString('pt-BR');
+  let jaDepositouHoje = dados.some(d => d.data === hojeStr && d.valor > 0);
+  let texto = "";
+
+  if (jaDepositouHoje) {
+    texto = "🎉 Parabéns! Você já fez seu aporte hoje!";
+  } else if (dia === 1) {
+    texto = "🔔 Segunda-feira: Faltam 2 dias para o aporte de R$ 50";
+  } else if (dia === 2) {
+    texto = "🔔 Terça-feira: Falta 1 dia para o aporte de R$ 50";
+  } else if (dia === 3) {
+    texto = "✅ Hoje é Quarta-feira! Dia oficial de depositar R$ 50";
+  } else {
+    texto = "💪 Mantenha o foco! Cada real na 99Pay trabalha por você.";
+  }
+
+  document.getElementById("alerta").innerHTML = texto;
+}
+
+function configurarMetaInicial() {
+  const select = document.getElementById("metaSelect");
+  const customInput = document.getElementById("metaCustom");
+  const opcoesPadrao = ["1000", "2500", "5000", "10000", "20000"];
+
+  if (opcoesPadrao.includes(String(metaSalva))) {
+    select.value = String(metaSalva);
+    customInput.style.display = "none";
+  } else {
+    select.value = "custom";
+    customInput.style.display = "block";
+    customInput.value = metaSalva;
+  }
+}
+
+function mudarMetaSelect() {
+  const val = document.getElementById("metaSelect").value;
+  const customInput = document.getElementById("metaCustom");
+
+  if (val === "custom") {
+    customInput.style.display = "block";
+    customInput.focus();
+  } else {
+    customInput.style.display = "none";
+    metaSalva = Number(val);
+    localStorage.setItem("meta99", metaSalva);
+    atualizar();
+  }
+}
+
+function salvarMetaCustom() {
+  const val = Number(document.getElementById("metaCustom").value);
+  if (val > 0) {
+    metaSalva = val;
+    localStorage.setItem("meta99", metaSalva);
+    atualizar();
+  }
+}
+
+function criarConquistas(total) {
+  const marcos = [
+    { valor: 100, titulo: "🌱 R$ 100" },
+    { valor: 500, titulo: "🥉 R$ 500" },
+    { valor: 1000, titulo: "🥈 R$ 1.000" },
+    { valor: 2500, titulo: "🥇 R$ 2.500" },
+    { valor: 5000, titulo: "💎 R$ 5.000 (Teto 99Pay)" },
+    { valor: 10000, titulo: "🚀 R$ 10.000" },
+    { valor: 20000, titulo: "👑 R$ 20.000" }
+  ];
+
+  let html = "";
+  marcos.forEach(m => {
+    let classe = total >= m.valor ? "badge desbloqueada" : "badge";
+    html += `<span class="${classe}">${m.titulo}</span>`;
+  });
+
+  document.getElementById("conquistas").innerHTML = html;
+}
+
+function desenharGrafico() {
+  const canvas = document.getElementById("grafico");
+  const ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const w = rect.width;
+  const h = rect.height;
+  ctx.clearRect(0, 0, w, h);
+
+  if (dados.length === 0) {
+    ctx.fillStyle = "#888";
+    ctx.font = "14px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Faça seu primeiro aporte para ver o gráfico", w / 2, h / 2);
+    return;
+  }
+
+  let acumulado = 0;
+  let pontos = dados.map(d => {
+    acumulado += d.valor;
+    return acumulado;
+  });
+
+  if (pontos.length === 1) pontos = [0, pontos[0]];
+
+  const maxVal = Math.max(...pontos, 10);
+  const minVal = Math.min(...pontos, 0);
+  const padX = 15;
+  const padY = 20;
+  const areaW = w - padX * 2;
+  const areaH = h - padY * 2;
+
+  // Gradiente abaixo da linha
+  const grad = ctx.createLinearGradient(0, padY, 0, h - padY);
+  grad.addColorStop(0, "rgba(0, 166, 80, 0.35)");
+  grad.addColorStop(1, "rgba(0, 166, 80, 0.0)");
+
+  ctx.beginPath();
+  pontos.forEach((val, i) => {
+    const x = padX + (i / (pontos.length - 1)) * areaW;
+    const y = padY + areaH - ((val - minVal) / (maxVal - minVal || 1)) * areaH;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+
+  // Preenche área
+  ctx.lineTo(padX + areaW, h - padY);
+  ctx.lineTo(padX, h - padY);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Linha principal
+  ctx.beginPath();
+  pontos.forEach((val, i) => {
+    const x = padX + (i / (pontos.length - 1)) * areaW;
+    const y = padY + areaH - ((val - minVal) / (maxVal - minVal || 1)) * areaH;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = "#00a650";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Pontos
+  pontos.forEach((val, i) => {
+    const x = padX + (i / (pontos.length - 1)) * areaW;
+    const y = padY + areaH - ((val - minVal) / (maxVal - minVal || 1)) * areaH;
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = "#00a650";
+    ctx.fill();
+  });
+}
+
+function atualizar() {
+  mensagemSemana();
+
+  let total = 0;
+  let aportesPositivos = [];
+
+  dados.forEach(x => {
+    total += x.valor;
+    if (x.valor > 0) aportesPositivos.push(x.valor);
+  });
+
+  if (total < 0) total = 0;
+
+  document.getElementById("total").innerText = moeda(total);
+
+  // Rendimento estimado 99Pay
+  document.getElementById("rendDia").innerText = "+ " + moeda(total * TAXA_DIARIA);
+  document.getElementById("rendMes").innerText = "+ " + moeda(total * TAXA_MENSAL);
+  document.getElementById("rendAno").innerText = "+ " + moeda(total * TAXA_ANUAL_LIQUIDA);
+
+  // Meta
+  let meta = metaSalva;
+  let falta = Math.max(0, meta - total);
+  let perc = Math.min(100, (total / meta) * 100);
+
+  document.getElementById("percTexto").innerText = perc.toFixed(1) + "%";
+  document.getElementById("barra").style.width = perc + "%";
+  document.getElementById("faltam").innerText = falta === 0
+    ? "🎉 Meta atingida!"
+    : "Faltam " + moeda(falta);
+
+  let semanasFaltando = Math.ceil(falta / 50);
+  document.getElementById("previsaoMeta").innerText = falta > 0
+    ? `~${semanasFaltando} sem. (R$ 50/sem)`
+    : "Parabéns!";
+
+  // Projeção com juros compostos (52 semanas de R$ 50)
+  let saldoSimulado = total;
+  let taxaSemanal = Math.pow(1 + TAXA_ANUAL_LIQUIDA, 1 / 52) - 1;
+  for (let s = 0; s < 52; s++) {
+    saldoSimulado = (saldoSimulado + 50) * (1 + taxaSemanal);
+  }
+  let semJuros = total + (52 * 50);
+  let lucroJuros = saldoSimulado - semJuros;
+
+  document.getElementById("projecao").innerHTML = `
+    Mantendo <b>R$ 50,00 por semana</b> durante 1 ano:<br>
+    • Total investido do bolso: <b>${moeda(semJuros)}</b><br>
+    • Lucro estimado em rendimentos: <b style="color:var(--primary)">+ ${moeda(lucroJuros)}</b><br>
+    • Saldo final estimado: <b style="font-size:17px; color:var(--primary)">${moeda(saldoSimulado)}</b>
+  `;
+
+  // Estatísticas
+  let qtd = aportesPositivos.length;
+  let somaPos = aportesPositivos.reduce((a, b) => a + b, 0);
+  let media = qtd > 0 ? somaPos / qtd : 0;
+  let maior = qtd > 0 ? Math.max(...aportesPositivos) : 0;
+
+  document.getElementById("statQtd").innerText = qtd;
+  document.getElementById("statMedia").innerText = moeda(media);
+  document.getElementById("statMaior").innerText = moeda(maior);
+
+  criarConquistas(total);
+
+  // Histórico
+  const lista = document.getElementById("historico");
+  document.getElementById("totalRegistros").innerText = `${dados.length} registros`;
+  lista.innerHTML = "";
+
+  if (dados.length === 0) {
+    lista.innerHTML = `<p style="text-align:center; color:var(--text-sec); font-size:14px;">Nenhum lançamento registrado ainda.</p>`;
+  } else {
+    dados.slice().reverse().forEach((item, index) => {
+      let real = dados.length - 1 - index;
+      let isPos = item.valor >= 0;
+      let obsTexto = item.obs ? ` • ${item.obs}` : "";
+
+      lista.innerHTML += `
+        <div class="item-hist">
+          <div class="item-info">
+            <strong class="${isPos ? 'valor-pos' : 'valor-neg'}">
+              ${isPos ? '+' : ''} ${moeda(item.valor)}
+            </strong>
+            <small>📅 ${item.data}${obsTexto}</small>
+          </div>
+          <button class="btn-del" onclick="excluir(${real})" title="Excluir">✕</button>
+        </div>
+      `;
+    });
+  }
+
+  desenharGrafico();
+}
+
+function exportarArquivo() {
+  const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const hoje = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `backup-99pay-${hoje}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  mostrarToast("📥 Arquivo de backup baixado!");
+}
+
+function importarArquivo(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const importado = JSON.parse(e.target.result);
+      if (Array.isArray(importado)) {
+        if (confirm(`Deseja restaurar ${importado.length} lançamentos? Isso substituirá os dados atuais.`)) {
+          dados = importado;
+          salvar();
+          atualizar();
+          mostrarToast("✅ Backup restaurado com sucesso!");
+        }
+      } else {
+        alert("Arquivo de backup inválido.");
+      }
+    } catch (err) {
+      alert("Erro ao ler o arquivo JSON.");
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+function limparTudo() {
+  if (confirm("⚠️ Tem certeza que deseja apagar TODOS os registros? Recomendamos baixar um backup antes.")) {
+    dados = [];
+    salvar();
+    atualizar();
+    mostrarToast("🗑 Todos os dados foram apagados.");
+  }
+}
+
+window.addEventListener("resize", desenharGrafico);
+configurarMetaInicial();
 atualizar();
-}
-
-function adicionarValor(){
-
-let valor =
-parseFloat(
-document.getElementById("valor").value
-);
-
-if(isNaN(valor)||valor<=0){
-alert("Informe um valor válido");
-return;
-}
-
-dados.push({
-data:new Date().toLocaleDateString('pt-BR'),
-valor:valor
-});
-
-document.getElementById("valor").value="";
-
-salvar();
-
-atualizar();
-}
-
-function excluir(indice){
-
-if(confirm("Excluir lançamento?")){
-
-dados.splice(indice,1);
-
-salvar();
-
-atualizar();
-}
-}
-
-function mensagemSemana(){
-
-let dia = new Date().getDay();
-
-let texto="";
-
-if(dia===1){
-texto="🔔 Faltam 2 dias para depositar R$ 50";
-}
-else if(dia===2){
-texto="🔔 Falta 1 dia para depositar R$ 50";
-}
-else if(dia===3){
-texto="✅ Hoje é dia de depositar R$ 50";
-}
-else{
-texto="💪 Continue firme na meta";
-}
-
-document.getElementById("alerta").innerHTML=texto;
-}
-
-function criarConquistas(total){
-
-let html="";
-
-if(total>=500){
-html+='<span class="badge">R$ 500</span>';
-}
-
-if(total>=1000){
-html+='<span class="badge">R$ 1.000</span>';
-}
-
-if(total>=2500){
-html+='<span class="badge">R$ 2.500</span>';
-}
-
-if(total>=5000){
-html+='<span class="badge">R$ 5.000</span>';
-}
-
-if(total>=10000){
-html+='<span class="badge">R$ 10.000</span>';
-}
-
-document.getElementById(
-"conquistas"
-).innerHTML=html || "Primeira conquista aguardando...";
-}
-
-function atualizar(){
-
-mensagemSemana();
-
-let total = 0;
-
-dados.forEach(x=>total+=x.valor);
-
-document.getElementById(
-"total"
-).innerHTML=moeda(total);
-
-let meta =
-Number(
-document.getElementById("meta").value
-);
-
-let falta = meta-total;
-
-if(falta<0){
-falta=0;
-}
-
-document.getElementById(
-"faltam"
-).innerHTML=
-"Faltam "+
-moeda(falta)+
-" para a meta.";
-
-let perc =
-(total/meta)*100;
-
-if(perc>100){
-perc=100;
-}
-
-document.getElementById(
-"barra"
-).style.width=
-perc+"%";
-
-let semanas=52;
-
-let previsto=
-total+
-(semanas*50);
-
-document.getElementById(
-"projecao"
-).innerHTML=
-"Se continuar colocando R$ 50 por semana, poderá chegar a aproximadamente <b>"+
-moeda(previsto)+
-"</b>.";
-
-document.getElementById(
-"sequencia"
-).innerHTML=
-dados.length+
-" depósitos registrados.";
-
-criarConquistas(total);
-
-let tabela =
-document.getElementById(
-"historico"
-);
-
-tabela.innerHTML="";
-
-dados.slice().reverse().forEach(
-(item,index)=>{
-
-let real =
-dados.length-1-index;
-
-let linha=
-`
-<tr>
-<td>${item.data}</td>
-<td>${moeda(item.valor)}</td>
-<td>
-<button
-style="background:red;width:auto;padding:4px 8px;"
-onclick="excluir(${real})">
-X
-</button>
-</td>
-</tr>
-`;
-
-tabela.innerHTML+=linha;
-});
-}
-
-function limparTudo(){
-
-if(confirm(
-"Apagar todos os dados?"
-)){
-
-dados=[];
-
-salvar();
-
-atualizar();
-}
-}
-
-function exportar(){
-
-let texto=
-JSON.stringify(dados);
-
-navigator.clipboard.writeText(texto);
-
-alert(
-"Backup copiado para a área de transferência."
-);
-}
-
-document
-.getElementById("meta")
-.addEventListener(
-"change",
-atualizar
-);
-
-atualizar();
-
 </script>
 
 </body>
