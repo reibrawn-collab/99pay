@@ -2,133 +2,153 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Minha Reserva 99Pay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>99Pay Investidor</title>
 
 <style>
 body{
-font-family:Arial,sans-serif;
-background:#f3f5f7;
 margin:0;
+font-family:Arial,sans-serif;
+background:#f2f4f7;
+}
+
+.container{
+max-width:700px;
+margin:auto;
 padding:15px;
 }
 
 .card{
 background:#fff;
+border-radius:15px;
 padding:15px;
 margin-bottom:15px;
-border-radius:15px;
-box-shadow:0 2px 8px rgba(0,0,0,.10);
+box-shadow:0 2px 8px rgba(0,0,0,.1);
 }
 
 h1{
+margin:0;
 text-align:center;
 color:#00a650;
 }
 
-.total{
-font-size:34px;
+.valor{
+font-size:38px;
 font-weight:bold;
-color:#00a650;
 text-align:center;
+color:#00a650;
+}
+
+.alerta{
+font-size:18px;
+font-weight:bold;
+text-align:center;
+}
+
+input,select{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+box-sizing:border-box;
+margin-top:5px;
 }
 
 button{
 width:100%;
 padding:12px;
-margin-top:8px;
 border:none;
 border-radius:10px;
-color:white;
+margin-top:8px;
 font-size:16px;
+color:white;
 cursor:pointer;
 }
 
-.green{background:#00a650;}
-.blue{background:#1976d2;}
-.red{background:#d32f2f;}
-
-input{
-width:100%;
-padding:10px;
-border:1px solid #ccc;
-border-radius:8px;
-box-sizing:border-box;
-}
+.verde{background:#00a650;}
+.azul{background:#1976d2;}
+.laranja{background:#f57c00;}
+.vermelho{background:#d32f2f;}
 
 .progress{
-height:24px;
+height:25px;
 background:#ddd;
 border-radius:20px;
 overflow:hidden;
 margin-top:10px;
 }
 
-.bar{
+.barra{
 height:100%;
-background:#00a650;
 width:0%;
+background:#00a650;
 }
 
-small{
-color:#666;
+.badge{
+display:inline-block;
+padding:6px 10px;
+border-radius:15px;
+background:#00a650;
+color:white;
+font-size:12px;
+margin:3px;
 }
 
-li{
-margin-bottom:8px;
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td{
+padding:6px;
+border-bottom:1px solid #eee;
 }
 </style>
 </head>
-
 <body>
 
+<div class="container">
+
+<div class="card">
 <h1>💰 Reserva 99Pay</h1>
-
-<div class="card">
-
-<div id="alerta"></div>
-
 </div>
 
 <div class="card">
-
-<div>Total Acumulado</div>
-
-<div class="total" id="total">
-R$ 0,00
-</div>
-
+<div id="alerta" class="alerta"></div>
 </div>
 
 <div class="card">
+<p>Total Acumulado</p>
+<div id="total" class="valor">R$ 0,00</div>
+</div>
 
-<label>Meta (R$)</label>
+<div class="card">
+<p>Meta Financeira</p>
 
-<input id="meta" type="number" value="5000">
+<select id="meta">
+<option value="1000">R$ 1.000</option>
+<option value="2500">R$ 2.500</option>
+<option value="5000" selected>R$ 5.000</option>
+<option value="10000">R$ 10.000</option>
+<option value="20000">R$ 20.000</option>
+</select>
 
 <div class="progress">
-<div id="bar" class="bar"></div>
+<div id="barra" class="barra"></div>
 </div>
 
 <p id="faltam"></p>
-
 </div>
 
 <div class="card">
 
-<button class="green" onclick="depositar50()">
+<button class="verde" onclick="depositar50()">
 ✅ Depositei R$ 50
 </button>
 
-<hr>
+<input id="valor" type="number" step="0.01" placeholder="Outro valor">
 
-<input
-type="number"
-step="0.01"
-placeholder="Outro valor"
-id="valor">
-
-<button class="blue" onclick="depositarOutro()">
+<button class="azul" onclick="adicionarValor()">
 ➕ Adicionar Valor
 </button>
 
@@ -138,7 +158,23 @@ id="valor">
 
 <h3>📈 Projeção</h3>
 
-<p id="projecao"></p>
+<div id="projecao"></div>
+
+</div>
+
+<div class="card">
+
+<h3>🔥 Sequência</h3>
+
+<div id="sequencia"></div>
+
+</div>
+
+<div class="card">
+
+<h3>🏆 Conquistas</h3>
+
+<div id="conquistas"></div>
 
 </div>
 
@@ -146,18 +182,32 @@ id="valor">
 
 <h3>📋 Histórico</h3>
 
-<ul id="historico"></ul>
+<table id="historico"></table>
+
+</div>
+
+<div class="card">
+
+<button class="laranja" onclick="exportar()">
+📤 Exportar Backup
+</button>
+
+<button class="vermelho" onclick="limparTudo()">
+🗑 Limpar Tudo
+</button>
+
+</div>
 
 </div>
 
 <script>
 
 let dados =
-JSON.parse(localStorage.getItem("rv99")) || [];
+JSON.parse(localStorage.getItem("dados99")) || [];
 
 function salvar(){
 localStorage.setItem(
-"rv99",
+"dados99",
 JSON.stringify(dados)
 );
 }
@@ -168,8 +218,7 @@ return v.toLocaleString(
 {
 style:'currency',
 currency:'BRL'
-}
-);
+});
 }
 
 function depositar50(){
@@ -183,34 +232,35 @@ salvar();
 atualizar();
 }
 
-function depositarOutro(){
+function adicionarValor(){
 
-let v =
+let valor =
 parseFloat(
-document.getElementById('valor').value
+document.getElementById("valor").value
 );
 
-if(isNaN(v) || v<=0){
-alert('Informe um valor válido');
+if(isNaN(valor)||valor<=0){
+alert("Informe um valor válido");
 return;
 }
 
 dados.push({
 data:new Date().toLocaleDateString('pt-BR'),
-valor:v
+valor:valor
 });
 
-document.getElementById('valor').value='';
+document.getElementById("valor").value="";
 
 salvar();
+
 atualizar();
 }
 
-function excluir(i){
+function excluir(indice){
 
-if(confirm('Excluir lançamento?')){
+if(confirm("Excluir lançamento?")){
 
-dados.splice(i,1);
+dados.splice(indice,1);
 
 salvar();
 
@@ -220,22 +270,53 @@ atualizar();
 
 function mensagemSemana(){
 
-let hoje = new Date().getDay();
-let texto='';
+let dia = new Date().getDay();
 
-if(hoje===1)
-texto='🔔 Faltam 2 dias para depositar R$ 50';
+let texto="";
 
-else if(hoje===2)
-texto='🔔 Falta 1 dia para depositar R$ 50';
+if(dia===1){
+texto="🔔 Faltam 2 dias para depositar R$ 50";
+}
+else if(dia===2){
+texto="🔔 Falta 1 dia para depositar R$ 50";
+}
+else if(dia===3){
+texto="✅ Hoje é dia de depositar R$ 50";
+}
+else{
+texto="💪 Continue firme na meta";
+}
 
-else if(hoje===3)
-texto='✅ Hoje é dia de depositar R$ 50';
+document.getElementById("alerta").innerHTML=texto;
+}
 
-else
-texto='💪 Continue firme na meta';
+function criarConquistas(total){
 
-document.getElementById('alerta').innerHTML=texto;
+let html="";
+
+if(total>=500){
+html+='<span class="badge">R$ 500</span>';
+}
+
+if(total>=1000){
+html+='<span class="badge">R$ 1.000</span>';
+}
+
+if(total>=2500){
+html+='<span class="badge">R$ 2.500</span>';
+}
+
+if(total>=5000){
+html+='<span class="badge">R$ 5.000</span>';
+}
+
+if(total>=10000){
+html+='<span class="badge">R$ 10.000</span>';
+}
+
+document.getElementById(
+"conquistas"
+).innerHTML=html || "Primeira conquista aguardando...";
 }
 
 function atualizar(){
@@ -246,74 +327,123 @@ let total = 0;
 
 dados.forEach(x=>total+=x.valor);
 
-document.getElementById('total')
-.innerHTML = moeda(total);
+document.getElementById(
+"total"
+).innerHTML=moeda(total);
 
 let meta =
-parseFloat(
-document.getElementById('meta').value
+Number(
+document.getElementById("meta").value
 );
 
-if(!meta) meta=5000;
+let falta = meta-total;
+
+if(falta<0){
+falta=0;
+}
+
+document.getElementById(
+"faltam"
+).innerHTML=
+"Faltam "+
+moeda(falta)+
+" para a meta.";
 
 let perc =
 (total/meta)*100;
 
-if(perc>100) perc=100;
+if(perc>100){
+perc=100;
+}
 
-document.getElementById('bar')
-.style.width = perc + '%';
+document.getElementById(
+"barra"
+).style.width=
+perc+"%";
 
-let falta =
-meta-total;
+let semanas=52;
 
-if(falta<0) falta=0;
+let previsto=
+total+
+(semanas*50);
 
-document.getElementById('faltam')
-.innerHTML =
-'Faltam '+
-moeda(falta)+
-' para a meta';
+document.getElementById(
+"projecao"
+).innerHTML=
+"Se continuar colocando R$ 50 por semana, poderá chegar a aproximadamente <b>"+
+moeda(previsto)+
+"</b>.";
 
-let lista =
-document.getElementById('historico');
+document.getElementById(
+"sequencia"
+).innerHTML=
+dados.length+
+" depósitos registrados.";
 
-lista.innerHTML='';
+criarConquistas(total);
+
+let tabela =
+document.getElementById(
+"historico"
+);
+
+tabela.innerHTML="";
 
 dados.slice().reverse().forEach(
-(item,idx)=>{
+(item,index)=>{
 
 let real =
-dados.length-1-idx;
+dados.length-1-index;
 
-let li =
-document.createElement('li');
+let linha=
+`
+<tr>
+<td>${item.data}</td>
+<td>${moeda(item.valor)}</td>
+<td>
+<button
+style="background:red;width:auto;padding:4px 8px;"
+onclick="excluir(${real})">
+X
+</button>
+</td>
+</tr>
+`;
 
-li.innerHTML =
-item.data+
-' - '+
-moeda(item.valor)+
-' <button style="width:auto;background:red;padding:4px 8px;border-radius:4px;" onclick="excluir('+real+')">X</button>';
-
-lista.appendChild(li);
+tabela.innerHTML+=linha;
 });
+}
 
-let semanas = 52;
+function limparTudo(){
 
-let previsto =
-total + (semanas*50);
+if(confirm(
+"Apagar todos os dados?"
+)){
 
-document.getElementById('projecao')
-.innerHTML =
-'Mantendo R$ 50 por semana você pode chegar a aproximadamente <b>'
-+ moeda(previsto)
-+ '</b>.';
+dados=[];
+
+salvar();
+
+atualizar();
+}
+}
+
+function exportar(){
+
+let texto=
+JSON.stringify(dados);
+
+navigator.clipboard.writeText(texto);
+
+alert(
+"Backup copiado para a área de transferência."
+);
 }
 
 document
-.getElementById('meta')
+.getElementById("meta")
 .addEventListener(
-'input',
+"change",
 atualizar
 );
 
