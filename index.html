@@ -3,69 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>99Pay Investidor</title>
+<title>99Pay Investidor Pro</title>
 
 <style>
 :root{
   --verde:#00a650;
-  --verde-escuro:#008741;
+  --verde-hover:#008c43;
   --azul:#1976d2;
+  --roxo:#7c3aed;
   --laranja:#f57c00;
   --vermelho:#d32f2f;
-  --cinza-bg:#f2f4f7;
+  --bg:#f2f4f7;
   --card:#ffffff;
-  --texto:#1f2937;
+  --texto:#111827;
   --muted:#6b7280;
   --borda:#e5e7eb;
+  --input-bg:#ffffff;
+  --trilha:#e5e7eb;
+}
+
+body.dark{
+  --bg:#0f172a;
+  --card:#1e293b;
+  --texto:#f8fafc;
+  --muted:#94a3b8;
+  --borda:#334155;
+  --input-bg:#0f172a;
+  --trilha:#334155;
 }
 
 *{box-sizing:border-box;}
 
 body{
   margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--cinza-bg);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);
   color:var(--texto);
+  transition:background .2s,color .2s;
 }
 
 .container{
-  max-width:760px;
+  max-width:820px;
   margin:auto;
   padding:15px;
 }
 
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
 .card{
   background:var(--card);
-  border-radius:15px;
+  border-radius:16px;
   padding:16px;
   margin-bottom:15px;
-  box-shadow:0 2px 8px rgba(0,0,0,.08);
+  box-shadow:0 2px 10px rgba(0,0,0,.07);
+  border:1px solid var(--borda);
 }
 
 h1{
-  margin:0 0 6px 0;
-  text-align:center;
+  margin:0;
   color:var(--verde);
-  font-size:26px;
+  font-size:24px;
+}
+
+h3{
+  margin:0 0 10px 0;
+  font-size:17px;
 }
 
 .subtitulo{
-  text-align:center;
   color:var(--muted);
   font-size:13px;
-  margin:0;
+  margin:4px 0 0 0;
 }
 
-.valor{
-  font-size:38px;
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:10px;
+}
+
+@media (max-width:620px){
+  .kpis{grid-template-columns:1fr;}
+}
+
+.kpi-box{
+  background:var(--bg);
+  border:1px solid var(--borda);
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+}
+
+.kpi-label{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.kpi-valor{
+  font-size:22px;
   font-weight:bold;
+  margin-top:4px;
+}
+
+.valor-principal{
+  font-size:38px;
+  font-weight:800;
   text-align:center;
   color:var(--verde);
   margin:6px 0;
 }
 
 .alerta{
-  font-size:17px;
+  font-size:16px;
   font-weight:bold;
   text-align:center;
 }
@@ -76,24 +132,33 @@ h1{
   gap:10px;
 }
 
-@media (max-width:560px){
-  .grid-2{grid-template-columns:1fr;}
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+@media (max-width:620px){
+  .grid-2,.grid-3{grid-template-columns:1fr;}
 }
 
 label{
   display:block;
-  font-size:13px;
+  font-size:12px;
   color:var(--muted);
   margin-top:8px;
+  font-weight:600;
 }
 
 input,select,textarea{
   width:100%;
-  padding:11px;
-  border:1px solid #ccc;
-  border-radius:8px;
+  padding:10px 12px;
+  border:1px solid var(--borda);
+  background:var(--input-bg);
+  color:var(--texto);
+  border-radius:9px;
   margin-top:4px;
-  font-size:15px;
+  font-size:14px;
   font-family:inherit;
 }
 
@@ -104,44 +169,54 @@ textarea{
 
 button{
   width:100%;
-  padding:12px;
+  padding:11px 14px;
   border:none;
   border-radius:10px;
   margin-top:8px;
-  font-size:15px;
+  font-size:14px;
   font-weight:bold;
   color:#fff;
   cursor:pointer;
+  transition:opacity .15s,transform .05s;
 }
 
-button:hover{opacity:.93;}
+button:hover{opacity:.92;}
+button:active{transform:scale(.99);}
 
 .verde{background:var(--verde);}
 .azul{background:var(--azul);}
+.roxo{background:var(--roxo);}
 .laranja{background:var(--laranja);}
 .vermelho{background:var(--vermelho);}
-.cinza{background:#4b5563;}
+.cinza{background:#475569;}
+
+.btn-auto{
+  width:auto;
+  margin-top:0;
+  padding:8px 12px;
+  font-size:13px;
+}
 
 .btn-sm{
   width:auto;
-  padding:6px 10px;
-  margin:0;
+  padding:5px 9px;
+  margin:0 2px;
   font-size:12px;
   border-radius:7px;
 }
 
 .progress{
   height:24px;
-  background:#e5e7eb;
+  background:var(--trilha);
   border-radius:20px;
   overflow:hidden;
-  margin-top:10px;
+  margin-top:12px;
 }
 
 .barra{
   height:100%;
   width:0%;
-  background:var(--verde);
+  background:linear-gradient(90deg,#00a650,#16a34a);
   transition:width .25s ease;
 }
 
@@ -157,35 +232,60 @@ button:hover{opacity:.93;}
 }
 
 .badge-lock{
-  background:#e5e7eb;
-  color:#4b5563;
+  background:var(--trilha);
+  color:var(--muted);
+}
+
+.chart-wrap{
+  width:100%;
+  overflow-x:auto;
+  margin-top:8px;
+}
+
+svg{
+  width:100%;
+  height:190px;
+  display:block;
+}
+
+.table-wrap{
+  overflow-x:auto;
 }
 
 table{
   width:100%;
   border-collapse:collapse;
-  margin-top:10px;
+  margin-top:8px;
 }
 
 th,td{
   padding:8px 6px;
   border-bottom:1px solid var(--borda);
   text-align:left;
-  font-size:14px;
+  font-size:13px;
+  white-space:nowrap;
 }
 
-th{color:var(--muted);font-size:12px;text-transform:uppercase;}
+th{
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+.tipo-entrada{color:var(--verde);font-weight:bold;}
+.tipo-saida{color:var(--vermelho);font-weight:bold;}
 
 .toast{
   position:fixed;
   bottom:18px;
   left:50%;
   transform:translateX(-50%);
-  background:#111827;
+  background:#0f172a;
   color:#fff;
+  border:1px solid #334155;
   padding:10px 16px;
   border-radius:10px;
-  font-size:14px;
+  font-size:13px;
   z-index:999;
   display:none;
 }
@@ -193,8 +293,8 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;}
 .confirm-box{
   margin-top:10px;
   padding:12px;
-  border:1px solid #fecaca;
-  background:#fef2f2;
+  border:1px solid #ef4444;
+  background:rgba(239,68,68,.08);
   border-radius:10px;
   display:none;
 }
@@ -205,8 +305,13 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;}
 <div class="container">
 
   <div class="card">
-    <h1>💰 Reserva 99Pay</h1>
-    <p class="subtitulo">Controle manual de aportes, metas e projeções (salvo neste navegador)</p>
+    <div class="topbar">
+      <div>
+        <h1>💰 Reserva 99Pay Pro</h1>
+        <p class="subtitulo">Controle local de aportes, retiradas, metas e projeções</p>
+      </div>
+      <button class="cinza btn-auto" onclick="alternarTema()">🌓 Tema</button>
+    </div>
   </div>
 
   <div class="card">
@@ -214,37 +319,56 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;}
   </div>
 
   <div class="card">
-    <p style="margin:0;color:var(--muted);">Total Aportado</p>
-    <div id="total" class="valor">R$ 0,00</div>
-    <p id="resumo-extra" class="subtitulo"></p>
+    <div class="kpi-label" style="text-align:center;">SALDO ACUMULADO NA RESERVA</div>
+    <div id="saldoTotal" class="valor-principal">R$ 0,00</div>
+
+    <div class="kpis">
+      <div class="kpi-box">
+        <div class="kpi-label">Total Aportado</div>
+        <div id="kpiEntradas" class="kpi-valor" style="color:var(--verde);">R$ 0,00</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Total Retirado</div>
+        <div id="kpiSaidas" class="kpi-valor" style="color:var(--vermelho);">R$ 0,00</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Movimentações</div>
+        <div id="kpiQtd" class="kpi-valor">0</div>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <p style="margin:0;font-weight:bold;">Meta Financeira e Rendimento Estimado</p>
-    <div class="grid-2">
+    <h3>🎯 Meta Financeira e Simulador</h3>
+    <div class="grid-3">
       <div>
-        <label for="meta">Meta (R$)</label>
-        <select id="meta">
+        <label for="metaPreset">Meta predefinida</label>
+        <select id="metaPreset" onchange="sincronizarMetaPreset()">
           <option value="1000">R$ 1.000</option>
           <option value="2500">R$ 2.500</option>
           <option value="5000" selected>R$ 5.000</option>
           <option value="10000">R$ 10.000</option>
           <option value="20000">R$ 20.000</option>
+          <option value="custom">Personalizada...</option>
         </select>
       </div>
       <div>
-        <label for="aportePadrao">Aporte semanal base (R$)</label>
-        <input id="aportePadrao" type="number" step="0.01" min="1" value="50">
+        <label for="metaValor">Valor da meta (R$)</label>
+        <input id="metaValor" type="number" step="1" min="1" value="5000">
+      </div>
+      <div>
+        <label for="aportePadrao">Aporte semanal padrão (R$)</label>
+        <input id="aportePadrao" type="number" step="0.01" min="0.01" value="50">
       </div>
     </div>
 
     <div class="grid-2">
       <div>
-        <label for="taxaAnual">Taxa anual estimada (% a.a. - opcional)</label>
-        <input id="taxaAnual" type="number" step="0.1" min="0" value="0">
+        <label for="taxaAnual">Rendimento anual estimado (% a.a.)</label>
+        <input id="taxaAnual" type="number" step="0.1" min="0" value="10">
       </div>
       <div>
-        <label for="semanasProj">Horizonte de projeção (semanas)</label>
+        <label for="semanasProj">Horizonte da projeção (semanas)</label>
         <input id="semanasProj" type="number" step="1" min="1" max="520" value="52">
       </div>
     </div>
@@ -252,75 +376,112 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;}
     <div class="progress">
       <div id="barra" class="barra"></div>
     </div>
-    <p id="faltam" style="margin:8px 0 0 0;"></p>
+    <p id="faltam" style="margin:8px 0 0 0;font-size:14px;"></p>
   </div>
 
   <div class="card">
-    <p style="margin:0;font-weight:bold;">Registrar Depósito</p>
-    <button class="verde" onclick="depositarPadrao()">
-      ✅ Depositei <span id="lbl-aporte">R$ 50,00</span>
-    </button>
-
+    <h3>⚡ Ações Rápidas e Lançamento</h3>
     <div class="grid-2">
+      <button class="verde" onclick="depositarPadrao()">
+        ✅ Depositar <span id="lbl-aporte">R$ 50,00</span>
+      </button>
+      <button class="roxo" onclick="depositarDobro()">
+        🚀 Depositar em Dobro (<span id="lbl-dobro">R$ 100,00</span>)
+      </button>
+    </div>
+
+    <div class="grid-3">
       <div>
-        <label for="valor">Outro valor (R$)</label>
-        <input id="valor" type="number" step="0.01" min="0.01" placeholder="Ex: 120.50">
+        <label for="tipoLanc">Tipo</label>
+        <select id="tipoLanc">
+          <option value="entrada">Depósito (+)</option>
+          <option value="saida">Retirada (-)</option>
+        </select>
       </div>
       <div>
-        <label for="obs">Observação (opcional)</label>
-        <input id="obs" type="text" placeholder="Ex: Cashback / extra">
+        <label for="valorLanc">Valor (R$)</label>
+        <input id="valorLanc" type="number" step="0.01" min="0.01" placeholder="Ex: 75.00">
+      </div>
+      <div>
+        <label for="obsLanc">Descrição / Observação</label>
+        <input id="obsLanc" type="text" placeholder="Ex: Semana 1 / Cashback">
       </div>
     </div>
 
-    <button class="azul" onclick="adicionarValor()">➕ Adicionar Valor</button>
+    <button id="btnSalvarLanc" class="azul" onclick="salvarLancamento()">➕ Registrar Movimentação</button>
+    <button id="btnCancelarEdicao" class="cinza" style="display:none;" onclick="cancelarEdicao()">Cancelar Edição</button>
   </div>
 
   <div class="card">
-    <h3 style="margin-top:0;">📈 Projeção</h3>
+    <h3>📊 Evolução do Saldo</h3>
+    <div id="graficoContainer" class="chart-wrap"></div>
+  </div>
+
+  <div class="card">
+    <h3>📈 Projeção com Aportes e Rendimento</h3>
     <div id="projecao"></div>
   </div>
 
   <div class="card">
-    <h3 style="margin-top:0;">🔥 Sequência e Estatísticas</h3>
-    <div id="sequencia"></div>
-  </div>
-
-  <div class="card">
-    <h3 style="margin-top:0;">🏆 Conquistas</h3>
+    <h3>🏆 Conquistas</h3>
     <div id="conquistas"></div>
   </div>
 
   <div class="card">
-    <h3 style="margin-top:0;">📋 Histórico</h3>
-    <label for="filtro">Filtrar por data ou observação</label>
-    <input id="filtro" type="text" placeholder="Digite para filtrar..." oninput="atualizar()">
-    <table>
-      <thead>
-        <tr>
-          <th>Data</th>
-          <th>Valor</th>
-          <th>Obs.</th>
-          <th>Ação</th>
-        </tr>
-      </thead>
-      <tbody id="historico"></tbody>
-    </table>
+    <h3>📋 Histórico de Movimentações</h3>
+    <div class="grid-2">
+      <div>
+        <label for="filtroTexto">Buscar por data ou descrição</label>
+        <input id="filtroTexto" type="text" placeholder="Ex: 03/12 ou aporte..." oninput="atualizar()">
+      </div>
+      <div>
+        <label for="filtroTipo">Filtrar tipo</label>
+        <select id="filtroTipo" onchange="atualizar()">
+          <option value="todos">Todos</option>
+          <option value="entrada">Apenas depósitos</option>
+          <option value="saida">Apenas retiradas</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Tipo</th>
+            <th>Valor</th>
+            <th>Descrição</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="historico"></tbody>
+      </table>
+    </div>
   </div>
 
   <div class="card">
-    <h3 style="margin-top:0;">💾 Backup e Dados</h3>
-    <div class="grid-2">
-      <button class="laranja" onclick="exportar()">📤 Copiar Backup (JSON)</button>
-      <button class="azul" onclick="baixarJson()">⬇️ Baixar Arquivo .json</button>
+    <h3>📥 Importar Linhas Rápidas (CSV / Texto)</h3>
+    <p class="subtitulo">Cole linhas no formato <code>DD/MM/AAAA; valor; descrição</code> (valores negativos viram retirada).</p>
+    <textarea id="csvArea" placeholder="03/12/2026; 50; Aporte semanal&#10;10/12/2026; 120.50; Extra"></textarea>
+    <button class="roxo" onclick="importarLinhas()">📥 Importar Linhas</button>
+  </div>
+
+  <div class="card">
+    <h3>💾 Backup e Gerenciamento</h3>
+    <div class="grid-3">
+      <button class="laranja" onclick="copiarBackup()">📋 Copiar JSON</button>
+      <button class="azul" onclick="baixarJson()">⬇️ Baixar .json</button>
+      <button class="verde" onclick="baixarCsv()">📊 Baixar .csv</button>
     </div>
 
-    <label for="importArea">Colar JSON de backup para restaurar</label>
-    <textarea id="importArea" placeholder='Cole aqui o JSON exportado anteriormente...'></textarea>
-    <button class="cinza" onclick="importar()">📥 Importar Backup</button>
+    <label for="importArea">Restaurar backup JSON</label>
+    <textarea id="importArea" placeholder="Cole aqui o JSON exportado para restaurar..."></textarea>
+    <button class="cinza" onclick="importarJson()">♻️ Restaurar Backup JSON</button>
 
-    <button class="vermelho" onclick="abrirConfirmLimpar()">🗑 Limpar Tudo</button>
+    <button class="vermelho" onclick="abrirConfirmLimpar()">🗑 Limpar Todos os Dados</button>
     <div id="confirmLimpar" class="confirm-box">
-      <p style="margin:0 0 8px 0;font-weight:bold;">Tem certeza que deseja apagar todos os lançamentos e configurações?</p>
+      <p style="margin:0 0 8px 0;font-weight:bold;">Apagar permanentemente todas as movimentações e configurações?</p>
       <div class="grid-2">
         <button class="vermelho" style="margin-top:0;" onclick="confirmarLimpar()">Sim, apagar tudo</button>
         <button class="cinza" style="margin-top:0;" onclick="fecharConfirmLimpar()">Cancelar</button>
@@ -333,28 +494,40 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase;}
 <div id="toast" class="toast"></div>
 
 <script>
-const STORAGE_DADOS = "dados99_v2";
-const STORAGE_CONFIG = "config99_v2";
+const KEY_DADOS = "reserva99_pro_dados_v1";
+const KEY_CONFIG = "reserva99_pro_config_v1";
 
-let dados = JSON.parse(localStorage.getItem(STORAGE_DADOS)) || [];
-let config = JSON.parse(localStorage.getItem(STORAGE_CONFIG)) || {
+let editandoId = null;
+
+let dados = JSON.parse(localStorage.getItem(KEY_DADOS)) || [];
+let config = JSON.parse(localStorage.getItem(KEY_CONFIG)) || {
   meta: 5000,
   aportePadrao: 50,
-  taxaAnual: 0,
-  semanasProj: 52
+  taxaAnual: 10,
+  semanasProj: 52,
+  dark: false
 };
 
-function mostrarToast(msg){
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.style.display = "block";
-  clearTimeout(mostrarToast._timer);
-  mostrarToast._timer = setTimeout(() => { t.style.display = "none"; }, 2600);
+// Migração suave caso existam dados antigos
+dados = dados.map((item, idx) => ({
+  id: item.id || (Date.now() + "-" + idx),
+  data: item.data || new Date().toLocaleDateString("pt-BR"),
+  tipo: item.tipo || (Number(item.valor) < 0 ? "saida" : "entrada"),
+  valor: Math.abs(Number(item.valor) || 0),
+  obs: item.obs || ""
+}));
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.style.display = "none"; }, 2600);
 }
 
 function salvar(){
-  localStorage.setItem(STORAGE_DADOS, JSON.stringify(dados));
-  localStorage.setItem(STORAGE_CONFIG, JSON.stringify(config));
+  localStorage.setItem(KEY_DADOS, JSON.stringify(dados));
+  localStorage.setItem(KEY_CONFIG, JSON.stringify(config));
 }
 
 function moeda(v){
@@ -364,255 +537,226 @@ function moeda(v){
   });
 }
 
-function lerConfigDaTela(){
-  config.meta = Number(document.getElementById("meta").value) || 5000;
-  config.aportePadrao = Math.max(0.01, Number(document.getElementById("aportePadrao").value) || 50);
-  config.taxaAnual = Math.max(0, Number(document.getElementById("taxaAnual").value) || 0);
-  config.semanasProj = Math.min(520, Math.max(1, parseInt(document.getElementById("semanasProj").value, 10) || 52));
+function aplicarTema(){
+  document.body.classList.toggle("dark", Boolean(config.dark));
+}
+
+function alternarTema(){
+  config.dark = !config.dark;
+  aplicarTema();
   salvar();
   atualizar();
 }
 
-function aplicarConfigNaTela(){
-  document.getElementById("meta").value = String(config.meta);
+function sincronizarMetaPreset(){
+  const preset = document.getElementById("metaPreset").value;
+  if(preset !== "custom"){
+    document.getElementById("metaValor").value = preset;
+    lerConfig();
+  }
+}
+
+function lerConfig(){
+  const metaVal = Math.max(1, Number(document.getElementById("metaValor").value) || 5000);
+  const aporteVal = Math.max(0.01, Number(document.getElementById("aportePadrao").value) || 50);
+  const taxaVal = Math.max(0, Number(document.getElementById("taxaAnual").value) || 0);
+  const semVal = Math.min(520, Math.max(1, parseInt(document.getElementById("semanasProj").value, 10) || 52));
+
+  config.meta = metaVal;
+  config.aportePadrao = aporteVal;
+  config.taxaAnual = taxaVal;
+  config.semanasProj = semVal;
+
+  const presets = ["1000", "2500", "5000", "10000", "20000"];
+  document.getElementById("metaPreset").value = presets.includes(String(metaVal)) ? String(metaVal) : "custom";
+
+  salvar();
+  atualizar();
+}
+
+function aplicarConfig(){
+  document.getElementById("metaValor").value = config.meta;
   document.getElementById("aportePadrao").value = config.aportePadrao;
   document.getElementById("taxaAnual").value = config.taxaAnual;
   document.getElementById("semanasProj").value = config.semanasProj;
+  const presets = ["1000", "2500", "5000", "10000", "20000"];
+  document.getElementById("metaPreset").value = presets.includes(String(config.meta)) ? String(config.meta) : "custom";
+  aplicarTema();
 }
 
-function registrarLancamento(valor, obs){
+function adicionarMov(tipo, valor, obs){
   dados.push({
     id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
     data: new Date().toLocaleDateString("pt-BR"),
+    tipo: tipo === "saida" ? "saida" : "entrada",
     valor: Number(valor),
     obs: (obs || "").trim()
   });
   salvar();
   atualizar();
-  mostrarToast("Depósito de " + moeda(valor) + " registrado.");
 }
 
 function depositarPadrao(){
-  registrarLancamento(config.aportePadrao, "Aporte semanal");
+  adicionarMov("entrada", config.aportePadrao, "Aporte semanal");
+  toast("Depósito de " + moeda(config.aportePadrao) + " registrado.");
 }
 
-function adicionarValor(){
-  const inputValor = document.getElementById("valor");
-  const inputObs = document.getElementById("obs");
-  const valor = parseFloat(inputValor.value);
+function depositarDobro(){
+  const dobro = config.aportePadrao * 2;
+  adicionarMov("entrada", dobro, "Aporte em dobro");
+  toast("Depósito em dobro de " + moeda(dobro) + " registrado.");
+}
+
+function salvarLancamento(){
+  const tipo = document.getElementById("tipoLanc").value;
+  const valor = parseFloat(document.getElementById("valorLanc").value);
+  const obs = document.getElementById("obsLanc").value.trim();
 
   if(isNaN(valor) || valor <= 0){
-    mostrarToast("Informe um valor maior que zero.");
+    toast("Informe um valor maior que zero.");
     return;
   }
 
-  registrarLancamento(valor, inputObs.value);
-  inputValor.value = "";
-  inputObs.value = "";
+  if(editandoId){
+    dados = dados.map(item => item.id === editandoId ? { ...item, tipo, valor, obs } : item);
+    editandoId = null;
+    document.getElementById("btnSalvarLanc").textContent = "➕ Registrar Movimentação";
+    document.getElementById("btnCancelarEdicao").style.display = "none";
+    toast("Movimentação atualizada.");
+  } else {
+    adicionarMov(tipo, valor, obs);
+    toast((tipo === "saida" ? "Retirada" : "Depósito") + " de " + moeda(valor) + " registrado.");
+  }
+
+  document.getElementById("valorLanc").value = "";
+  document.getElementById("obsLanc").value = "";
+  salvar();
+  atualizar();
+}
+
+function iniciarEdicao(id){
+  const item = dados.find(x => x.id === id);
+  if(!item) return;
+  editandoId = id;
+  document.getElementById("tipoLanc").value = item.tipo;
+  document.getElementById("valorLanc").value = item.valor;
+  document.getElementById("obsLanc").value = item.obs || "";
+  document.getElementById("btnSalvarLanc").textContent = "💾 Salvar Alterações";
+  document.getElementById("btnCancelarEdicao").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function cancelarEdicao(){
+  editandoId = null;
+  document.getElementById("tipoLanc").value = "entrada";
+  document.getElementById("valorLanc").value = "";
+  document.getElementById("obsLanc").value = "";
+  document.getElementById("btnSalvarLanc").textContent = "➕ Registrar Movimentação";
+  document.getElementById("btnCancelarEdicao").style.display = "none";
 }
 
 function excluir(id){
-  dados = dados.filter(item => item.id !== id);
+  if(editandoId === id) cancelarEdicao();
+  dados = dados.filter(x => x.id !== id);
   salvar();
   atualizar();
-  mostrarToast("Lançamento removido.");
+  toast("Movimentação excluída.");
 }
 
 function mensagemSemana(){
   const dia = new Date().getDay();
-  const aporteFmt = moeda(config.aportePadrao);
-  let texto = "💪 Continue firme na meta.";
-
-  if(dia === 1) texto = `🔔 Faltam 2 dias para depositar ${aporteFmt}`;
-  else if(dia === 2) texto = `🔔 Falta 1 dia para depositar ${aporteFmt}`;
-  else if(dia === 3) texto = `✅ Hoje é dia de depositar ${aporteFmt}`;
-
-  document.getElementById("alerta").textContent = texto;
+  const ap = moeda(config.aportePadrao);
+  let msg = "💪 Continue firme na sua reserva semanal.";
+  if(dia === 1) msg = `🔔 Faltam 2 dias para o depósito semanal de ${ap}`;
+  else if(dia === 2) msg = `🔔 Falta 1 dia para o depósito semanal de ${ap}`;
+  else if(dia === 3) msg = `✅ Hoje é dia de registrar seu depósito de ${ap}`;
+  document.getElementById("alerta").textContent = msg;
 }
 
-function criarConquistas(total){
-  const marcos = [500, 1000, 2500, 5000, 10000, 20000];
-  const html = marcos.map(m => {
-    const alcancado = total >= m;
-    return `<span class="badge ${alcancado ? "" : "badge-lock"}">${alcancado ? "🏆 " : "🔒 "}${moeda(m)}</span>`;
+function calcularTotais(){
+  let entradas = 0;
+  let saidas = 0;
+  for(const item of dados){
+    const v = Number(item.valor) || 0;
+    if(item.tipo === "saida") saidas += v;
+    else entradas += v;
+  }
+  return { entradas, saidas, saldo: entradas - saidas };
+}
+
+function criarConquistas(saldo){
+  const marcos = [500, 1000, 2500, 5000, 10000, 20000, 50000];
+  document.getElementById("conquistas").innerHTML = marcos.map(m => {
+    const ok = saldo >= m;
+    return `<span class="badge ${ok ? "" : "badge-lock"}">${ok ? "🏆 " : "🔒 "}${moeda(m)}</span>`;
   }).join("");
-  document.getElementById("conquistas").innerHTML = html;
 }
 
-function calcularProjecao(total){
-  const semanas = config.semanasProj;
-  const aporte = config.aportePadrao;
-  const taxaSemanal = config.taxaAnual > 0
-    ? Math.pow(1 + config.taxaAnual / 100, 1 / 52) - 1
-    : 0;
+function calcularProjecao(saldoAtual){
+  const sem = config.semanasProj;
+  const ap = config.aportePadrao;
+  const taxaSem = config.taxaAnual > 0 ? Math.pow(1 + config.taxaAnual / 100, 1 / 52) - 1 : 0;
 
-  let saldo = total;
-  for(let i = 0; i < semanas; i++){
-    saldo = saldo * (1 + taxaSemanal) + aporte;
+  let proj = Math.max(0, saldoAtual);
+  for(let i = 0; i < sem; i++){
+    proj = proj * (1 + taxaSem) + ap;
   }
 
-  const totalAportadoFuturo = total + (semanas * aporte);
-  const jurosEstimados = Math.max(0, saldo - totalAportadoFuturo);
+  const principalFuturo = Math.max(0, saldoAtual) + (sem * ap);
+  const rendimentos = Math.max(0, proj - principalFuturo);
 
-  let semanasParaMeta = null;
-  if(total >= config.meta){
-    semanasParaMeta = 0;
-  } else {
-    let sim = total;
-    let s = 0;
-    while(sim < config.meta && s < 2600){
-      sim = sim * (1 + taxaSemanal) + aporte;
-      s++;
+  let semMeta = null;
+  if(saldoAtual >= config.meta){
+    semMeta = 0;
+  } else if(ap > 0 || taxaSem > 0){
+    let sim = Math.max(0, saldoAtual);
+    let c = 0;
+    while(sim < config.meta && c < 2600){
+      sim = sim * (1 + taxaSem) + ap;
+      c++;
     }
-    if(sim >= config.meta) semanasParaMeta = s;
+    if(sim >= config.meta) semMeta = c;
   }
 
-  let html = `<p style="margin:0;">Em <b>${semanas} semanas</b> aportando <b>${moeda(aporte)}/semana</b>, o saldo estimado será de <b>${moeda(saldo)}</b> (sendo <b>${moeda(totalAportadoFuturo)}</b> em aportes`;
-  if(config.taxaAnual > 0){
-    html += ` + <b>${moeda(jurosEstimados)}</b> de juros estimados a ${config.taxaAnual}% a.a.`;
-  }
-  html += `).</p>`;
+  let html = `<p style="margin:0;">Em <b>${sem} semanas</b> aportando <b>${moeda(ap)}/semana</b>, o saldo estimado será <b>${moeda(proj)}</b> (${moeda(principalFuturo)} de principal + <b>${moeda(rendimentos)}</b> de rendimento estimado a ${config.taxaAnual}% a.a.).</p>`;
 
-  if(semanasParaMeta === 0){
-    html += `<p style="margin:6px 0 0 0;color:var(--verde);font-weight:bold;">🎉 Você já atingiu a meta de ${moeda(config.meta)}!</p>`;
-  } else if(semanasParaMeta !== null){
-    html += `<p style="margin:6px 0 0 0;color:var(--muted);">No ritmo atual, você atinge ${moeda(config.meta)} em cerca de <b>${semanasParaMeta} semanas</b>.</p>`;
+  if(semMeta === 0){
+    html += `<p style="margin:6px 0 0 0;color:var(--verde);font-weight:bold;">🎉 Meta de ${moeda(config.meta)} já atingida!</p>`;
+  } else if(semMeta !== null){
+    html += `<p style="margin:6px 0 0 0;color:var(--muted);">Estimativa para bater ${moeda(config.meta)}: cerca de <b>${semMeta} semanas</b>.</p>`;
   }
 
   document.getElementById("projecao").innerHTML = html;
 }
 
-function atualizar(){
-  document.getElementById("lbl-aporte").textContent = moeda(config.aportePadrao);
-  mensagemSemana();
-
-  const total = dados.reduce((acc, x) => acc + (Number(x.valor) || 0), 0);
-  document.getElementById("total").textContent = moeda(total);
-
-  const media = dados.length > 0 ? total / dados.length : 0;
-  document.getElementById("resumo-extra").textContent =
-    `${dados.length} lançamento(s) • Ticket médio: ${moeda(media)}`;
-
-  const meta = config.meta;
-  const falta = Math.max(0, meta - total);
-  const perc = Math.min(100, meta > 0 ? (total / meta) * 100 : 0);
-
-  document.getElementById("faltam").textContent =
-    `Faltam ${moeda(falta)} para atingir ${moeda(meta)} (${perc.toFixed(1)}%).`;
-  document.getElementById("barra").style.width = perc + "%";
-
-  calcularProjecao(total);
-
-  document.getElementById("sequencia").innerHTML =
-    `<p style="margin:0;">Total de depósitos registrados: <b>${dados.length}</b></p>`;
-
-  criarConquistas(total);
-
-  const filtro = (document.getElementById("filtro").value || "").toLowerCase().trim();
-  const tbody = document.getElementById("historico");
-  tbody.innerHTML = "";
-
-  const filtrados = dados.filter(item => {
-    if(!filtro) return true;
-    const obs = (item.obs || "").toLowerCase();
-    const dt = (item.data || "").toLowerCase();
-    return obs.includes(filtro) || dt.includes(filtro);
-  });
-
-  if(filtrados.length === 0){
-    tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">Nenhum lançamento encontrado.</td></tr>`;
+function renderGrafico(){
+  const wrap = document.getElementById("graficoContainer");
+  if(dados.length === 0){
+    wrap.innerHTML = `<p class="subtitulo" style="margin:0;">Adicione movimentações para visualizar a curva de evolução.</p>`;
     return;
   }
 
-  filtrados.slice().reverse().forEach(item => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${item.data}</td>
-      <td><b>${moeda(item.valor)}</b></td>
-      <td>${item.obs ? item.obs.replace(/</g, "&lt;") : "—"}</td>
-      <td><button class="vermelho btn-sm" onclick="excluir('${item.id}')">X</button></td>
-    `;
-    tbody.appendChild(tr);
+  let acumulado = 0;
+  const pontos = dados.map(d => {
+    acumulado += (d.tipo === "saida" ? -Number(d.valor) : Number(d.valor));
+    return acumulado;
   });
-}
 
-function exportar(){
-  const texto = JSON.stringify({ dados, config }, null, 2);
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(texto)
-      .then(() => mostrarToast("Backup copiado para a área de transferência."))
-      .catch(() => {
-        document.getElementById("importArea").value = texto;
-        mostrarToast("Copie o JSON diretamente da caixa de texto.");
-      });
-  } else {
-    document.getElementById("importArea").value = texto;
-    mostrarToast("Copie o JSON diretamente da caixa de texto.");
-  }
-}
+  const maxVal = Math.max(config.meta, ...pontos, 1);
+  const minVal = Math.min(0, ...pontos);
+  const span = Math.max(1, maxVal - minVal);
 
-function baixarJson(){
-  const blob = new Blob([JSON.stringify({ dados, config }, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "backup-99pay.json";
-  a.click();
-  URL.revokeObjectURL(url);
-  mostrarToast("Arquivo backup-99pay.json baixado.");
-}
+  const w = 740;
+  const h = 180;
+  const padX = 20;
+  const padY = 20;
+  const plotW = w - padX * 2;
+  const plotH = h - padY * 2;
 
-function importar(){
-  const raw = document.getElementById("importArea").value.trim();
-  if(!raw){
-    mostrarToast("Cole um JSON válido primeiro.");
-    return;
-  }
-  try{
-    const parsed = JSON.parse(raw);
-    if(Array.isArray(parsed)){
-      dados = parsed;
-    } else if(parsed && Array.isArray(parsed.dados)){
-      dados = parsed.dados;
-      if(parsed.config){
-        config = { ...config, ...parsed.config };
-        aplicarConfigNaTela();
-      }
-    } else {
-      mostrarToast("Formato de backup inválido.");
-      return;
-    }
-    salvar();
-    atualizar();
-    mostrarToast("Backup importado com sucesso.");
-  } catch(e){
-    mostrarToast("JSON inválido. Verifique o conteúdo.");
-  }
-}
+  const coords = pontos.map((val, i) => {
+    const x = padX + (pontos.length === 1 ? plotW / 2 : (i / (pontos.length - 1)) * plotW);
+    const y = padY + plotH - ((val - minVal) / span) * plotH;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
 
-function abrirConfirmLimpar(){
-  document.getElementById("confirmLimpar").style.display = "block";
-}
-
-function fecharConfirmLimpar(){
-  document.getElementById("confirmLimpar").style.display = "none";
-}
-
-function confirmarLimpar(){
-  dados = [];
-  salvar();
-  fecharConfirmLimpar();
-  atualizar();
-  mostrarToast("Todos os lançamentos foram apagados.");
-}
-
-["meta", "aportePadrao", "taxaAnual", "semanasProj"].forEach(id => {
-  document.getElementById(id).addEventListener("change", lerConfigDaTela);
-});
-
-aplicarConfigNaTela();
-atualizar();
-</script>
-
-</body>
-    </html>
+  const metaY = padY
