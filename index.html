@@ -3,12 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>99Pay Investidor Pro</title>
+<title>99Pay + Investidor 10</title>
 
 <style>
 :root{
   --verde:#00a650;
-  --verde-hover:#008c43;
   --azul:#1976d2;
   --roxo:#7c3aed;
   --laranja:#f57c00;
@@ -43,7 +42,7 @@ body{
 }
 
 .container{
-  max-width:820px;
+  max-width:840px;
   margin:auto;
   padding:15px;
 }
@@ -84,12 +83,16 @@ h3{
 
 .kpis{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(4,1fr);
   gap:10px;
-  margin-top:10px;
+  margin-top:12px;
 }
 
-@media (max-width:620px){
+@media (max-width:720px){
+  .kpis{grid-template-columns:repeat(2,1fr);}
+}
+
+@media (max-width:460px){
   .kpis{grid-template-columns:1fr;}
 }
 
@@ -102,12 +105,13 @@ h3{
 }
 
 .kpi-label{
-  font-size:12px;
+  font-size:11px;
   color:var(--muted);
+  text-transform:uppercase;
 }
 
 .kpi-valor{
-  font-size:22px;
+  font-size:20px;
   font-weight:bold;
   margin-top:4px;
 }
@@ -138,7 +142,7 @@ h3{
   gap:10px;
 }
 
-@media (max-width:620px){
+@media (max-width:640px){
   .grid-2,.grid-3{grid-template-columns:1fr;}
 }
 
@@ -167,7 +171,10 @@ textarea{
   resize:vertical;
 }
 
-button{
+button,.btn-link{
+  display:inline-block;
+  text-align:center;
+  text-decoration:none;
   width:100%;
   padding:11px 14px;
   border:none;
@@ -180,8 +187,8 @@ button{
   transition:opacity .15s,transform .05s;
 }
 
-button:hover{opacity:.92;}
-button:active{transform:scale(.99);}
+button:hover,.btn-link:hover{opacity:.92;}
+button:active,.btn-link:active{transform:scale(.99);}
 
 .verde{background:var(--verde);}
 .azul{background:var(--azul);}
@@ -272,8 +279,19 @@ th{
   text-transform:uppercase;
 }
 
-.tipo-entrada{color:var(--verde);font-weight:bold;}
-.tipo-saida{color:var(--vermelho);font-weight:bold;}
+.tipo-deposito{color:var(--verde);font-weight:bold;}
+.tipo-rendimento{color:var(--azul);font-weight:bold;}
+.tipo-retirada{color:var(--vermelho);font-weight:bold;}
+
+.aviso-box{
+  background:var(--bg);
+  border-left:4px solid var(--azul);
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:13px;
+  color:var(--muted);
+  margin-top:10px;
+}
 
 .toast{
   position:fixed;
@@ -307,8 +325,8 @@ th{
   <div class="card">
     <div class="topbar">
       <div>
-        <h1>💰 Reserva 99Pay Pro</h1>
-        <p class="subtitulo">Controle local de aportes, retiradas, metas e projeções</p>
+        <h1>💰 Reserva 99Pay + Investidor 10</h1>
+        <p class="subtitulo">Aportes, rendimentos, retiradas, metas e referências de estudo</p>
       </div>
       <button class="cinza btn-auto" onclick="alternarTema()">🌓 Tema</button>
     </div>
@@ -319,20 +337,25 @@ th{
   </div>
 
   <div class="card">
-    <div class="kpi-label" style="text-align:center;">SALDO ACUMULADO NA RESERVA</div>
+    <div class="kpi-label" style="text-align:center;">SALDO TOTAL ESTIMADO</div>
     <div id="saldoTotal" class="valor-principal">R$ 0,00</div>
+    <p id="resumo-rend" class="subtitulo" style="text-align:center;"></p>
 
     <div class="kpis">
       <div class="kpi-box">
-        <div class="kpi-label">Total Aportado</div>
-        <div id="kpiEntradas" class="kpi-valor" style="color:var(--verde);">R$ 0,00</div>
+        <div class="kpi-label">Depósitos</div>
+        <div id="kpiDepositos" class="kpi-valor" style="color:var(--verde);">R$ 0,00</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">Total Retirado</div>
-        <div id="kpiSaidas" class="kpi-valor" style="color:var(--vermelho);">R$ 0,00</div>
+        <div class="kpi-label">Rendimentos</div>
+        <div id="kpiRendimentos" class="kpi-valor" style="color:var(--azul);">R$ 0,00</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">Movimentações</div>
+        <div class="kpi-label">Retiradas</div>
+        <div id="kpiRetiradas" class="kpi-valor" style="color:var(--vermelho);">R$ 0,00</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-label">Lançamentos</div>
         <div id="kpiQtd" class="kpi-valor">0</div>
       </div>
     </div>
@@ -364,7 +387,7 @@ th{
 
     <div class="grid-2">
       <div>
-        <label for="taxaAnual">Rendimento anual estimado (% a.a.)</label>
+        <label for="taxaAnual">Taxa anual estimada (% a.a.)</label>
         <input id="taxaAnual" type="number" step="0.1" min="0" value="10">
       </div>
       <div>
@@ -381,12 +404,15 @@ th{
 
   <div class="card">
     <h3>⚡ Ações Rápidas e Lançamento</h3>
-    <div class="grid-2">
+    <div class="grid-3">
       <button class="verde" onclick="depositarPadrao()">
         ✅ Depositar <span id="lbl-aporte">R$ 50,00</span>
       </button>
       <button class="roxo" onclick="depositarDobro()">
-        🚀 Depositar em Dobro (<span id="lbl-dobro">R$ 100,00</span>)
+        🚀 Dobro (<span id="lbl-dobro">R$ 100,00</span>)
+      </button>
+      <button class="azul" onclick="atalhoRendimento()">
+        📈 Lançar Rendimento
       </button>
     </div>
 
@@ -394,22 +420,74 @@ th{
       <div>
         <label for="tipoLanc">Tipo</label>
         <select id="tipoLanc">
-          <option value="entrada">Depósito (+)</option>
-          <option value="saida">Retirada (-)</option>
+          <option value="deposito">Depósito (+)</option>
+          <option value="rendimento">Rendimento (+)</option>
+          <option value="retirada">Retirada (-)</option>
         </select>
       </div>
       <div>
         <label for="valorLanc">Valor (R$)</label>
-        <input id="valorLanc" type="number" step="0.01" min="0.01" placeholder="Ex: 75.00">
+        <input id="valorLanc" type="number" step="0.01" min="0.01" placeholder="Ex: 50.00">
       </div>
       <div>
         <label for="obsLanc">Descrição / Observação</label>
-        <input id="obsLanc" type="text" placeholder="Ex: Semana 1 / Cashback">
+        <input id="obsLanc" type="text" placeholder="Ex: Rendimento 99Pay / Semana 1">
       </div>
     </div>
 
-    <button id="btnSalvarLanc" class="azul" onclick="salvarLancamento()">➕ Registrar Movimentação</button>
+    <button id="btnSalvarLanc" class="azul" onclick="salvarLancamento()">➕ Registrar Lançamento</button>
     <button id="btnCancelarEdicao" class="cinza" style="display:none;" onclick="cancelarEdicao()">Cancelar Edição</button>
+  </div>
+
+  <div class="card">
+    <h3>🔗 Investidor 10 — Atalhos e Anotações de Pesquisa</h3>
+    <p class="subtitulo">Acesse o Investidor 10 rapidamente e registre tickers ou observações para acompanhar manualmente.</p>
+
+    <div class="grid-3">
+      <a class="btn-link azul" href="https://investidor10.com.br/" target="_blank" rel="noopener noreferrer">🌐 Abrir Investidor 10</a>
+      <a class="btn-link verde" href="https://investidor10.com.br/acoes/" target="_blank" rel="noopener noreferrer">📊 Ações</a>
+      <a class="btn-link roxo" href="https://investidor10.com.br/fiis/" target="_blank" rel="noopener noreferrer">🏢 FIIs</a>
+    </div>
+
+    <div class="grid-3">
+      <div>
+        <label for="ativoTicker">Ativo / Ticker (ex: MXRF11, ITSA4)</label>
+        <input id="ativoTicker" type="text" placeholder="Ex: MXRF11">
+      </div>
+      <div>
+        <label for="ativoClasse">Classe</label>
+        <select id="ativoClasse">
+          <option value="Reserva / Liquidez">Reserva / Liquidez</option>
+          <option value="Renda Fixa">Renda Fixa</option>
+          <option value="FII">FII</option>
+          <option value="Ação">Ação</option>
+        </select>
+      </div>
+      <div>
+        <label for="ativoNota">Observação / Preço-alvo / Tese</label>
+        <input id="ativoNota" type="text" placeholder="Ex: Estudar DY e vacância">
+      </div>
+    </div>
+
+    <button class="laranja" onclick="adicionarAtivoRef()">📌 Salvar Referência de Estudo</button>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ativo</th>
+            <th>Classe</th>
+            <th>Observação</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="listaAtivos"></tbody>
+      </table>
+    </div>
+
+    <div class="aviso-box">
+      <b>Nota educacional:</b> este painel não faz recomendação financeira personalizada nem conecta automaticamente à sua conta 99Pay ou ao Investidor 10. Use-o para organizar metas, registrar rendimentos e anotar estudos.
+    </div>
   </div>
 
   <div class="card">
@@ -428,18 +506,19 @@ th{
   </div>
 
   <div class="card">
-    <h3>📋 Histórico de Movimentações</h3>
+    <h3>📋 Histórico</h3>
     <div class="grid-2">
       <div>
         <label for="filtroTexto">Buscar por data ou descrição</label>
-        <input id="filtroTexto" type="text" placeholder="Ex: 03/12 ou aporte..." oninput="atualizar()">
+        <input id="filtroTexto" type="text" placeholder="Ex: 03/12 ou rendimento..." oninput="atualizar()">
       </div>
       <div>
         <label for="filtroTipo">Filtrar tipo</label>
         <select id="filtroTipo" onchange="atualizar()">
           <option value="todos">Todos</option>
-          <option value="entrada">Apenas depósitos</option>
-          <option value="saida">Apenas retiradas</option>
+          <option value="deposito">Depósitos</option>
+          <option value="rendimento">Rendimentos</option>
+          <option value="retirada">Retiradas</option>
         </select>
       </div>
     </div>
@@ -462,8 +541,8 @@ th{
 
   <div class="card">
     <h3>📥 Importar Linhas Rápidas (CSV / Texto)</h3>
-    <p class="subtitulo">Cole linhas no formato <code>DD/MM/AAAA; valor; descrição</code> (valores negativos viram retirada).</p>
-    <textarea id="csvArea" placeholder="03/12/2026; 50; Aporte semanal&#10;10/12/2026; 120.50; Extra"></textarea>
+    <p class="subtitulo">Formato: <code>DD/MM/AAAA; valor; tipo(deposito/rendimento/retirada); descrição</code></p>
+    <textarea id="csvArea" placeholder="03/12/2026; 50; deposito; Aporte semanal&#10;03/12/2026; 3.40; rendimento; Rendimento 99Pay"></textarea>
     <button class="roxo" onclick="importarLinhas()">📥 Importar Linhas</button>
   </div>
 
@@ -481,7 +560,7 @@ th{
 
     <button class="vermelho" onclick="abrirConfirmLimpar()">🗑 Limpar Todos os Dados</button>
     <div id="confirmLimpar" class="confirm-box">
-      <p style="margin:0 0 8px 0;font-weight:bold;">Apagar permanentemente todas as movimentações e configurações?</p>
+      <p style="margin:0 0 8px 0;font-weight:bold;">Apagar permanentemente lançamentos, ativos de estudo e configurações?</p>
       <div class="grid-2">
         <button class="vermelho" style="margin-top:0;" onclick="confirmarLimpar()">Sim, apagar tudo</button>
         <button class="cinza" style="margin-top:0;" onclick="fecharConfirmLimpar()">Cancelar</button>
@@ -494,12 +573,14 @@ th{
 <div id="toast" class="toast"></div>
 
 <script>
-const KEY_DADOS = "reserva99_pro_dados_v1";
-const KEY_CONFIG = "reserva99_pro_config_v1";
+const KEY_DADOS = "reserva99_i10_dados_v1";
+const KEY_ATIVOS = "reserva99_i10_ativos_v1";
+const KEY_CONFIG = "reserva99_i10_config_v1";
 
 let editandoId = null;
 
 let dados = JSON.parse(localStorage.getItem(KEY_DADOS)) || [];
+let ativos = JSON.parse(localStorage.getItem(KEY_ATIVOS)) || [];
 let config = JSON.parse(localStorage.getItem(KEY_CONFIG)) || {
   meta: 5000,
   aportePadrao: 50,
@@ -508,14 +589,23 @@ let config = JSON.parse(localStorage.getItem(KEY_CONFIG)) || {
   dark: false
 };
 
-// Migração suave caso existam dados antigos
-dados = dados.map((item, idx) => ({
-  id: item.id || (Date.now() + "-" + idx),
-  data: item.data || new Date().toLocaleDateString("pt-BR"),
-  tipo: item.tipo || (Number(item.valor) < 0 ? "saida" : "entrada"),
-  valor: Math.abs(Number(item.valor) || 0),
-  obs: item.obs || ""
-}));
+dados = dados.map((item, idx) => {
+  let tipoNorm = item.tipo;
+  if(!tipoNorm){
+    tipoNorm = Number(item.valor) < 0 ? "retirada" : "deposito";
+  } else if(tipoNorm === "entrada"){
+    tipoNorm = "deposito";
+  } else if(tipoNorm === "saida"){
+    tipoNorm = "retirada";
+  }
+  return {
+    id: item.id || (Date.now() + "-" + idx),
+    data: item.data || new Date().toLocaleDateString("pt-BR"),
+    tipo: ["deposito", "rendimento", "retirada"].includes(tipoNorm) ? tipoNorm : "deposito",
+    valor: Math.abs(Number(item.valor) || 0),
+    obs: item.obs || ""
+  };
+});
 
 function toast(msg){
   const el = document.getElementById("toast");
@@ -527,6 +617,7 @@ function toast(msg){
 
 function salvar(){
   localStorage.setItem(KEY_DADOS, JSON.stringify(dados));
+  localStorage.setItem(KEY_ATIVOS, JSON.stringify(ativos));
   localStorage.setItem(KEY_CONFIG, JSON.stringify(config));
 }
 
@@ -535,6 +626,16 @@ function moeda(v){
     style: "currency",
     currency: "BRL"
   });
+}
+
+function escaparHtml(str){
+  return String(str || "").replace(/[&<>"']/g, m => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[m]));
 }
 
 function aplicarTema(){
@@ -588,7 +689,7 @@ function adicionarMov(tipo, valor, obs){
   dados.push({
     id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
     data: new Date().toLocaleDateString("pt-BR"),
-    tipo: tipo === "saida" ? "saida" : "entrada",
+    tipo,
     valor: Number(valor),
     obs: (obs || "").trim()
   });
@@ -597,14 +698,21 @@ function adicionarMov(tipo, valor, obs){
 }
 
 function depositarPadrao(){
-  adicionarMov("entrada", config.aportePadrao, "Aporte semanal");
+  adicionarMov("deposito", config.aportePadrao, "Aporte semanal");
   toast("Depósito de " + moeda(config.aportePadrao) + " registrado.");
 }
 
 function depositarDobro(){
   const dobro = config.aportePadrao * 2;
-  adicionarMov("entrada", dobro, "Aporte em dobro");
+  adicionarMov("deposito", dobro, "Aporte em dobro");
   toast("Depósito em dobro de " + moeda(dobro) + " registrado.");
+}
+
+function atalhoRendimento(){
+  document.getElementById("tipoLanc").value = "rendimento";
+  document.getElementById("obsLanc").value = "Rendimento 99Pay";
+  document.getElementById("valorLanc").focus();
+  toast("Modo Rendimento selecionado.");
 }
 
 function salvarLancamento(){
@@ -620,12 +728,13 @@ function salvarLancamento(){
   if(editandoId){
     dados = dados.map(item => item.id === editandoId ? { ...item, tipo, valor, obs } : item);
     editandoId = null;
-    document.getElementById("btnSalvarLanc").textContent = "➕ Registrar Movimentação";
+    document.getElementById("btnSalvarLanc").textContent = "➕ Registrar Lançamento";
     document.getElementById("btnCancelarEdicao").style.display = "none";
-    toast("Movimentação atualizada.");
+    toast("Lançamento atualizado.");
   } else {
     adicionarMov(tipo, valor, obs);
-    toast((tipo === "saida" ? "Retirada" : "Depósito") + " de " + moeda(valor) + " registrado.");
+    const rotulo = tipo === "retirada" ? "Retirada" : (tipo === "rendimento" ? "Rendimento" : "Depósito");
+    toast(`${rotulo} de ${moeda(valor)} registrado.`);
   }
 
   document.getElementById("valorLanc").value = "";
@@ -648,10 +757,10 @@ function iniciarEdicao(id){
 
 function cancelarEdicao(){
   editandoId = null;
-  document.getElementById("tipoLanc").value = "entrada";
+  document.getElementById("tipoLanc").value = "deposito";
   document.getElementById("valorLanc").value = "";
   document.getElementById("obsLanc").value = "";
-  document.getElementById("btnSalvarLanc").textContent = "➕ Registrar Movimentação";
+  document.getElementById("btnSalvarLanc").textContent = "➕ Registrar Lançamento";
   document.getElementById("btnCancelarEdicao").style.display = "none";
 }
 
@@ -660,7 +769,62 @@ function excluir(id){
   dados = dados.filter(x => x.id !== id);
   salvar();
   atualizar();
-  toast("Movimentação excluída.");
+  toast("Lançamento excluído.");
+}
+
+function adicionarAtivoRef(){
+  const ticker = document.getElementById("ativoTicker").value.trim().toUpperCase();
+  const classe = document.getElementById("ativoClasse").value;
+  const nota = document.getElementById("ativoNota").value.trim();
+
+  if(!ticker){
+    toast("Informe um ticker ou nome de referência.");
+    return;
+  }
+
+  ativos.push({
+    id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+    ticker,
+    classe,
+    nota
+  });
+
+  document.getElementById("ativoTicker").value = "";
+  document.getElementById("ativoNota").value = "";
+  salvar();
+  renderAtivos();
+  toast(`${ticker} adicionado às referências.`);
+}
+
+function removerAtivoRef(id){
+  ativos = ativos.filter(a => a.id !== id);
+  salvar();
+  renderAtivos();
+  toast("Referência removida.");
+}
+
+function renderAtivos(){
+  const tbody = document.getElementById("listaAtivos");
+  tbody.innerHTML = "";
+  if(ativos.length === 0){
+    tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">Nenhum ativo anotado ainda.</td></tr>`;
+    return;
+  }
+  ativos.forEach(a => {
+    const slug = encodeURIComponent(a.ticker.toLowerCase());
+    const urlBusca = `https://investidor10.com.br/?s=${slug}`;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><b>${escaparHtml(a.ticker)}</b></td>
+      <td>${escaparHtml(a.classe)}</td>
+      <td>${escaparHtml(a.nota || "—")}</td>
+      <td>
+        <a class="btn-link azul btn-sm" href="${urlBusca}" target="_blank" rel="noopener noreferrer">Ver</a>
+        <button class="vermelho btn-sm" onclick="removerAtivoRef('${a.id}')">X</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
 }
 
 function mensagemSemana(){
@@ -674,14 +838,23 @@ function mensagemSemana(){
 }
 
 function calcularTotais(){
-  let entradas = 0;
-  let saidas = 0;
+  let depositos = 0;
+  let rendimentos = 0;
+  let retiradas = 0;
+
   for(const item of dados){
     const v = Number(item.valor) || 0;
-    if(item.tipo === "saida") saidas += v;
-    else entradas += v;
+    if(item.tipo === "retirada") retiradas += v;
+    else if(item.tipo === "rendimento") rendimentos += v;
+    else depositos += v;
   }
-  return { entradas, saidas, saldo: entradas - saidas };
+
+  return {
+    depositos,
+    rendimentos,
+    retiradas,
+    saldo: depositos + rendimentos - retiradas
+  };
 }
 
 function criarConquistas(saldo){
@@ -703,7 +876,7 @@ function calcularProjecao(saldoAtual){
   }
 
   const principalFuturo = Math.max(0, saldoAtual) + (sem * ap);
-  const rendimentos = Math.max(0, proj - principalFuturo);
+  const rendimentosFuturos = Math.max(0, proj - principalFuturo);
 
   let semMeta = null;
   if(saldoAtual >= config.meta){
@@ -718,7 +891,7 @@ function calcularProjecao(saldoAtual){
     if(sim >= config.meta) semMeta = c;
   }
 
-  let html = `<p style="margin:0;">Em <b>${sem} semanas</b> aportando <b>${moeda(ap)}/semana</b>, o saldo estimado será <b>${moeda(proj)}</b> (${moeda(principalFuturo)} de principal + <b>${moeda(rendimentos)}</b> de rendimento estimado a ${config.taxaAnual}% a.a.).</p>`;
+  let html = `<p style="margin:0;">Em <b>${sem} semanas</b> aportando <b>${moeda(ap)}/semana</b>, o saldo estimado será de <b>${moeda(proj)}</b> (${moeda(principalFuturo)} de base + <b>${moeda(rendimentosFuturos)}</b> de rendimento estimado a ${config.taxaAnual}% a.a.).</p>`;
 
   if(semMeta === 0){
     html += `<p style="margin:6px 0 0 0;color:var(--verde);font-weight:bold;">🎉 Meta de ${moeda(config.meta)} já atingida!</p>`;
@@ -732,13 +905,14 @@ function calcularProjecao(saldoAtual){
 function renderGrafico(){
   const wrap = document.getElementById("graficoContainer");
   if(dados.length === 0){
-    wrap.innerHTML = `<p class="subtitulo" style="margin:0;">Adicione movimentações para visualizar a curva de evolução.</p>`;
+    wrap.innerHTML = `<p class="subtitulo" style="margin:0;">Adicione lançamentos para visualizar a curva de evolução.</p>`;
     return;
   }
 
   let acumulado = 0;
   const pontos = dados.map(d => {
-    acumulado += (d.tipo === "saida" ? -Number(d.valor) : Number(d.valor));
+    const v = Number(d.valor) || 0;
+    acumulado += (d.tipo === "retirada" ? -v : v);
     return acumulado;
   });
 
@@ -746,7 +920,7 @@ function renderGrafico(){
   const minVal = Math.min(0, ...pontos);
   const span = Math.max(1, maxVal - minVal);
 
-  const w = 740;
+  const w = 760;
   const h = 180;
   const padX = 20;
   const padY = 20;
@@ -759,4 +933,115 @@ function renderGrafico(){
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   });
 
-  const metaY = padY
+  const metaY = padY + plotH - ((config.meta - minVal) / span) * plotH;
+  const linhaCor = config.dark ? "#34d399" : "#00a650";
+  const gradeCor = config.dark ? "#475569" : "#cbd5e1";
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico de evolução do saldo">
+      <line x1="${padX}" y1="${metaY.toFixed(1)}" x2="${w - padX}" y2="${metaY.toFixed(1)}" stroke="${gradeCor}" stroke-dasharray="5 5" stroke-width="1.5"/>
+      <text x="${w - padX}" y="${Math.max(12, metaY - 5).toFixed(1)}" text-anchor="end" fill="${gradeCor}" font-size="11">Meta: ${moeda(config.meta)}</text>
+      <polyline fill="none" stroke="${linhaCor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(" ")}"/>
+    </svg>
+  `;
+}
+
+function atualizar(){
+  document.getElementById("lbl-aporte").textContent = moeda(config.aportePadrao);
+  document.getElementById("lbl-dobro").textContent = moeda(config.aportePadrao * 2);
+  mensagemSemana();
+
+  const { depositos, rendimentos, retiradas, saldo } = calcularTotais();
+  document.getElementById("saldoTotal").textContent = moeda(saldo);
+  document.getElementById("kpiDepositos").textContent = moeda(depositos);
+  document.getElementById("kpiRendimentos").textContent = moeda(rendimentos);
+  document.getElementById("kpiRetiradas").textContent = moeda(retiradas);
+  document.getElementById("kpiQtd").textContent = String(dados.length);
+
+  const baseLiquida = Math.max(0.01, depositos - retiradas);
+  const percRend = ((rendimentos / baseLiquida) * 100).toFixed(2);
+  document.getElementById("resumo-rend").textContent =
+    `Rendimentos registrados equivalem a ${percRend}% sobre o principal líquido (${moeda(depositos - retiradas)}).`;
+
+  const falta = Math.max(0, config.meta - saldo);
+  const perc = Math.max(0, Math.min(100, (saldo / config.meta) * 100));
+  document.getElementById("barra").style.width = perc + "%";
+  document.getElementById("faltam").textContent =
+    `Faltam ${moeda(falta)} para atingir ${moeda(config.meta)} (${perc.toFixed(1)}%).`;
+
+  renderGrafico();
+  calcularProjecao(saldo);
+  criarConquistas(saldo);
+  renderAtivos();
+
+  const busca = (document.getElementById("filtroTexto").value || "").toLowerCase().trim();
+  const filtroTipo = document.getElementById("filtroTipo").value;
+
+  const lista = dados.filter(item => {
+    if(filtroTipo !== "todos" && item.tipo !== filtroTipo) return false;
+    if(!busca) return true;
+    return (item.data || "").toLowerCase().includes(busca) || (item.obs || "").toLowerCase().includes(busca);
+  });
+
+  const tbody = document.getElementById("historico");
+  tbody.innerHTML = "";
+
+  if(lista.length === 0){
+    tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Nenhum lançamento encontrado.</td></tr>`;
+    return;
+  }
+
+  lista.slice().reverse().forEach(item => {
+    let classeTipo = "tipo-deposito";
+    let nomeTipo = "Depósito (+)";
+    let sinal = "+";
+
+    if(item.tipo === "retirada"){
+      classeTipo = "tipo-retirada";
+      nomeTipo = "Retirada (-)";
+      sinal = "-";
+    } else if(item.tipo === "rendimento"){
+      classeTipo = "tipo-rendimento";
+      nomeTipo = "Rendimento (+)";
+      sinal = "+";
+    }
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${escaparHtml(item.data)}</td>
+      <td class="${classeTipo}">${nomeTipo}</td>
+      <td class="${classeTipo}">${sinal}${moeda(item.valor)}</td>
+      <td>${escaparHtml(item.obs || "—")}</td>
+      <td>
+        <button class="azul btn-sm" onclick="iniciarEdicao('${item.id}')">Editar</button>
+        <button class="vermelho btn-sm" onclick="excluir('${item.id}')">X</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function importarLinhas(){
+  const raw = document.getElementById("csvArea").value.trim();
+  if(!raw){
+    toast("Cole ao menos uma linha para importar.");
+    return;
+  }
+
+  const linhas = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let adicionados = 0;
+
+  for(const linha of linhas){
+    const partes = linha.split(/[;,|]/).map(p => p.trim());
+    if(partes.length < 2) continue;
+
+    const dataStr = partes[0] || new Date().toLocaleDateString("pt-BR");
+    const numRaw = parseFloat(partes[1].replace("R$", "").replace(/\s/g, "").replace(",", "."));
+    if(isNaN(numRaw) || numRaw === 0) continue;
+
+    let tipo = numRaw < 0 ? "retirada" : "deposito";
+    let descStart = 2;
+    const possivelTipo = (partes[2] || "").toLowerCase();
+    if(["deposito", "depósito", "rendimento", "retirada", "saque"].includes(possivelTipo)){
+      if(possivelTipo === "rendimento") tipo = "rendimento";
+      else if(poss
