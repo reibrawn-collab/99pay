@@ -3,529 +3,329 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>99Pay Investidor Pro</title>
+<title>99Pay Investidor</title>
+
 <style>
-  :root {
-    --bg: #f0f2f5;
-    --card: #ffffff;
-    --text: #1c1e21;
-    --text-sec: #65676b;
-    --border: #e4e6eb;
-    --primary: #00a650;
-    --primary-dark: #008540;
-    --yellow: #ffce00;
-    --blue: #1976d2;
-    --orange: #f57c00;
-    --red: #d32f2f;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  }
+:root{
+  --verde:#00a650;
+  --verde-escuro:#008741;
+  --azul:#1976d2;
+  --laranja:#f57c00;
+  --vermelho:#d32f2f;
+  --cinza-bg:#f2f4f7;
+  --card:#ffffff;
+  --texto:#1f2937;
+  --muted:#6b7280;
+  --borda:#e5e7eb;
+}
 
-  body.dark {
-    --bg: #121212;
-    --card: #1e1e1e;
-    --text: #f5f5f5;
-    --text-sec: #a0a0a0;
-    --border: #2c2c2c;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-  }
+*{box-sizing:border-box;}
 
-  * {
-    box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cinza-bg);
+  color:var(--texto);
+}
 
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    transition: background 0.3s, color 0.3s;
-    padding-bottom: 30px;
-  }
+.container{
+  max-width:760px;
+  margin:auto;
+  padding:15px;
+}
 
-  .container {
-    max-width: 680px;
-    margin: auto;
-    padding: 15px;
-  }
+.card{
+  background:var(--card);
+  border-radius:15px;
+  padding:16px;
+  margin-bottom:15px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
 
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(135deg, #00a650, #007a3d);
-    color: white;
-    padding: 18px 20px;
-    border-radius: 18px;
-    margin-bottom: 15px;
-    box-shadow: var(--shadow);
-  }
+h1{
+  margin:0 0 6px 0;
+  text-align:center;
+  color:var(--verde);
+  font-size:26px;
+}
 
-  .header h1 {
-    margin: 0;
-    font-size: 22px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+.subtitulo{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
 
-  .header span.tag {
-    background: #ffce00;
-    color: #111;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 20px;
-  }
+.valor{
+  font-size:38px;
+  font-weight:bold;
+  text-align:center;
+  color:var(--verde);
+  margin:6px 0;
+}
 
-  .btn-theme {
-    background: rgba(255, 255, 255, 0.2);
-    border: none;
-    color: white;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    font-size: 18px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+.alerta{
+  font-size:17px;
+  font-weight:bold;
+  text-align:center;
+}
 
-  .card {
-    background: var(--card);
-    border-radius: 18px;
-    padding: 18px;
-    margin-bottom: 15px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
-  }
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
 
-  .card-title {
-    margin: 0 0 12px 0;
-    font-size: 16px;
-    font-weight: 700;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+@media (max-width:560px){
+  .grid-2{grid-template-columns:1fr;}
+}
 
-  .alerta-box {
-    background: rgba(0, 166, 80, 0.12);
-    border-left: 5px solid var(--primary);
-    padding: 12px 15px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 15px;
-    text-align: center;
-  }
+label{
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin-top:8px;
+}
 
-  .saldo-label {
-    font-size: 13px;
-    color: var(--text-sec);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    text-align: center;
-    margin: 0;
-  }
+input,select,textarea{
+  width:100%;
+  padding:11px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  margin-top:4px;
+  font-size:15px;
+  font-family:inherit;
+}
 
-  .valor-principal {
-    font-size: 40px;
-    font-weight: 800;
-    text-align: center;
-    color: var(--primary);
-    margin: 6px 0;
-  }
+textarea{
+  min-height:85px;
+  resize:vertical;
+}
 
-  .rendimento-pills {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-  }
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  margin-top:8px;
+  font-size:15px;
+  font-weight:bold;
+  color:#fff;
+  cursor:pointer;
+}
 
-  .pill {
-    background: var(--bg);
-    padding: 8px;
-    border-radius: 10px;
-    text-align: center;
-  }
+button:hover{opacity:.93;}
 
-  .pill small {
-    display: block;
-    font-size: 11px;
-    color: var(--text-sec);
-  }
+.verde{background:var(--verde);}
+.azul{background:var(--azul);}
+.laranja{background:var(--laranja);}
+.vermelho{background:var(--vermelho);}
+.cinza{background:#4b5563;}
 
-  .pill strong {
-    font-size: 13px;
-    color: var(--primary);
-  }
+.btn-sm{
+  width:auto;
+  padding:6px 10px;
+  margin:0;
+  font-size:12px;
+  border-radius:7px;
+}
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+.progress{
+  height:24px;
+  background:#e5e7eb;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:10px;
+}
 
-  input, select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--bg);
-    color: var(--text);
-    font-size: 15px;
-    margin-top: 6px;
-  }
+.barra{
+  height:100%;
+  width:0%;
+  background:var(--verde);
+  transition:width .25s ease;
+}
 
-  input:focus, select:focus {
-    outline: 2px solid var(--primary);
-    border-color: transparent;
-  }
+.badge{
+  display:inline-block;
+  padding:6px 11px;
+  border-radius:15px;
+  background:var(--verde);
+  color:#fff;
+  font-size:12px;
+  font-weight:bold;
+  margin:3px;
+}
 
-  .btn {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 12px;
-    margin-top: 10px;
-    font-size: 15px;
-    font-weight: 700;
-    color: white;
-    cursor: pointer;
-    transition: transform 0.1s, opacity 0.2s;
-  }
+.badge-lock{
+  background:#e5e7eb;
+  color:#4b5563;
+}
 
-  .btn:active {
-    transform: scale(0.98);
-  }
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+}
 
-  .verde { background: var(--primary); }
-  .azul { background: var(--blue); }
-  .laranja { background: var(--orange); }
-  .vermelho { background: var(--red); }
-  .cinza { background: #555; }
+th,td{
+  padding:8px 6px;
+  border-bottom:1px solid var(--borda);
+  text-align:left;
+  font-size:14px;
+}
 
-  .progress-wrap {
-    margin-top: 12px;
-  }
+th{color:var(--muted);font-size:12px;text-transform:uppercase;}
 
-  .progress-info {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
+.toast{
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#111827;
+  color:#fff;
+  padding:10px 16px;
+  border-radius:10px;
+  font-size:14px;
+  z-index:999;
+  display:none;
+}
 
-  .progress {
-    height: 22px;
-    background: var(--bg);
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-
-  .barra {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #00a650, #2ecc71);
-    transition: width 0.5s ease;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 8px;
-    color: white;
-    font-size: 11px;
-    font-weight: bold;
-  }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    text-align: center;
-  }
-
-  .stat-box {
-    background: var(--bg);
-    padding: 12px 8px;
-    border-radius: 12px;
-  }
-
-  .stat-box span {
-    display: block;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--text);
-  }
-
-  .stat-box small {
-    font-size: 11px;
-    color: var(--text-sec);
-  }
-
-  .badges-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .badge {
-    padding: 6px 12px;
-    border-radius: 20px;
-    background: var(--bg);
-    color: var(--text-sec);
-    font-size: 12px;
-    font-weight: 700;
-    border: 1px solid var(--border);
-    opacity: 0.5;
-  }
-
-  .badge.desbloqueada {
-    background: rgba(0, 166, 80, 0.15);
-    color: var(--primary);
-    border-color: var(--primary);
-    opacity: 1;
-  }
-
-  canvas {
-    width: 100%;
-    height: 160px;
-    display: block;
-  }
-
-  .historico-lista {
-    max-height: 320px;
-    overflow-y: auto;
-  }
-
-  .item-hist {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 4px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .item-hist:last-child {
-    border-bottom: none;
-  }
-
-  .item-info strong {
-    display: block;
-    font-size: 15px;
-  }
-
-  .item-info small {
-    color: var(--text-sec);
-    font-size: 12px;
-  }
-
-  .valor-pos { color: var(--primary); }
-  .valor-neg { color: var(--red); }
-
-  .btn-del {
-    background: rgba(211, 47, 47, 0.12);
-    color: var(--red);
-    border: none;
-    border-radius: 8px;
-    padding: 6px 10px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #222;
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 25px;
-    font-size: 14px;
-    font-weight: 600;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
-    z-index: 999;
-  }
-
-  .toast.show {
-    opacity: 1;
-  }
+.confirm-box{
+  margin-top:10px;
+  padding:12px;
+  border:1px solid #fecaca;
+  background:#fef2f2;
+  border-radius:10px;
+  display:none;
+}
 </style>
 </head>
 <body>
 
 <div class="container">
 
-  <!-- Cabeçalho -->
-  <div class="header">
-    <div>
-      <h1>💰 Reserva 99Pay <span class="tag">110% CDI</span></h1>
-    </div>
-    <button class="btn-theme" onclick="alternarTema()" title="Alternar Tema" id="btnTema">🌙</button>
-  </div>
-
-  <!-- Alerta Semanal -->
-  <div class="card" style="padding: 12px;">
-    <div id="alerta" class="alerta-box"></div>
-  </div>
-
-  <!-- Saldo e Rendimento -->
   <div class="card">
-    <p class="saldo-label">Patrimônio Acumulado</p>
-    <div id="total" class="valor-principal">R$ 0,00</div>
-
-    <div class="rendimento-pills">
-      <div class="pill">
-        <small>Rende / Dia útil</small>
-        <strong id="rendDia">R$ 0,00</strong>
-      </div>
-      <div class="pill">
-        <small>Rende / Mês (~)</small>
-        <strong id="rendMes">R$ 0,00</strong>
-      </div>
-      <div class="pill">
-        <small>Rende / Ano (~)</small>
-        <strong id="rendAno">R$ 0,00</strong>
-      </div>
-    </div>
+    <h1>💰 Reserva 99Pay</h1>
+    <p class="subtitulo">Controle manual de aportes, metas e projeções (salvo neste navegador)</p>
   </div>
 
-  <!-- Aporte Rápido e Personalizado -->
   <div class="card">
-    <div class="card-title">⚡ Novo Lançamento</div>
+    <div id="alerta" class="alerta"></div>
+  </div>
 
-    <button class="btn verde" style="margin-top:0; font-size: 17px;" onclick="depositar50()">
-      ✅ Depositei R$ 50,00 Hoje
-    </button>
+  <div class="card">
+    <p style="margin:0;color:var(--muted);">Total Aportado</p>
+    <div id="total" class="valor">R$ 0,00</div>
+    <p id="resumo-extra" class="subtitulo"></p>
+  </div>
 
-    <div class="grid-2" style="margin-top: 8px;">
+  <div class="card">
+    <p style="margin:0;font-weight:bold;">Meta Financeira e Rendimento Estimado</p>
+    <div class="grid-2">
       <div>
-        <input id="valor" type="number" step="0.01" placeholder="Valor (R$)">
-      </div>
-      <div>
-        <select id="tipo">
-          <option value="entrada">➕ Depósito / Rendimento</option>
-          <option value="saida">➖ Retirada</option>
+        <label for="meta">Meta (R$)</label>
+        <select id="meta">
+          <option value="1000">R$ 1.000</option>
+          <option value="2500">R$ 2.500</option>
+          <option value="5000" selected>R$ 5.000</option>
+          <option value="10000">R$ 10.000</option>
+          <option value="20000">R$ 20.000</option>
         </select>
       </div>
+      <div>
+        <label for="aportePadrao">Aporte semanal base (R$)</label>
+        <input id="aportePadrao" type="number" step="0.01" min="1" value="50">
+      </div>
     </div>
 
     <div class="grid-2">
       <div>
-        <input id="obs" type="text" placeholder="Obs: Ex: Sobra semanal">
+        <label for="taxaAnual">Taxa anual estimada (% a.a. - opcional)</label>
+        <input id="taxaAnual" type="number" step="0.1" min="0" value="0">
       </div>
       <div>
-        <input id="dataManual" type="date">
+        <label for="semanasProj">Horizonte de projeção (semanas)</label>
+        <input id="semanasProj" type="number" step="1" min="1" max="520" value="52">
       </div>
     </div>
 
-    <button class="btn azul" onclick="adicionarValor()">
-      💾 Registrar Lançamento
-    </button>
+    <div class="progress">
+      <div id="barra" class="barra"></div>
+    </div>
+    <p id="faltam" style="margin:8px 0 0 0;"></p>
   </div>
 
-  <!-- Meta Financeira -->
   <div class="card">
-    <div class="card-title">
-      <span>🎯 Meta Financeira</span>
-      <span id="percTexto" style="color: var(--primary);">0%</span>
-    </div>
+    <p style="margin:0;font-weight:bold;">Registrar Depósito</p>
+    <button class="verde" onclick="depositarPadrao()">
+      ✅ Depositei <span id="lbl-aporte">R$ 50,00</span>
+    </button>
 
     <div class="grid-2">
-      <select id="metaSelect" onchange="mudarMetaSelect()">
-        <option value="1000">R$ 1.000,00</option>
-        <option value="2500">R$ 2.500,00</option>
-        <option value="5000" selected>R$ 5.000,00 (Teto 110% CDI)</option>
-        <option value="10000">R$ 10.000,00</option>
-        <option value="20000">R$ 20.000,00</option>
-        <option value="custom">✏️ Meta Personalizada...</option>
-      </select>
-      <input type="number" id="metaCustom" placeholder="Digite a meta" style="display:none;" onchange="salvarMetaCustom()">
-    </div>
-
-    <div class="progress-wrap">
-      <div class="progress">
-        <div id="barra" class="barra"></div>
+      <div>
+        <label for="valor">Outro valor (R$)</label>
+        <input id="valor" type="number" step="0.01" min="0.01" placeholder="Ex: 120.50">
       </div>
-      <div class="progress-info" style="margin-top: 8px;">
-        <span id="faltam">Faltam R$ 0,00</span>
-        <span id="previsaoMeta" style="color: var(--text-sec);"></span>
+      <div>
+        <label for="obs">Observação (opcional)</label>
+        <input id="obs" type="text" placeholder="Ex: Cashback / extra">
       </div>
     </div>
+
+    <button class="azul" onclick="adicionarValor()">➕ Adicionar Valor</button>
   </div>
 
-  <!-- Gráfico de Evolução -->
   <div class="card">
-    <div class="card-title">📊 Evolução do Saldo</div>
-    <canvas id="grafico"></canvas>
+    <h3 style="margin-top:0;">📈 Projeção</h3>
+    <div id="projecao"></div>
   </div>
 
-  <!-- Projeção Inteligente -->
   <div class="card">
-    <div class="card-title">
-      <span>📈 Simulador 1 Ano (52 semanas)</span>
-      <span style="font-size:12px; color:var(--text-sec);">CDI ~13,15% a.a.</span>
-    </div>
-    <div id="projecao" style="font-size: 14px; line-height: 1.5;"></div>
+    <h3 style="margin-top:0;">🔥 Sequência e Estatísticas</h3>
+    <div id="sequencia"></div>
   </div>
 
-  <!-- Estatísticas -->
   <div class="card">
-    <div class="card-title">🔥 Desempenho</div>
-    <div class="stats-grid">
-      <div class="stat-box">
-        <span id="statQtd">0</span>
-        <small>Aportes</small>
-      </div>
-      <div class="stat-box">
-        <span id="statMedia">R$ 0</span>
-        <small>Média / Aporte</small>
-      </div>
-      <div class="stat-box">
-        <span id="statMaior">R$ 0</span>
-        <small>Maior Aporte</small>
-      </div>
-    </div>
+    <h3 style="margin-top:0;">🏆 Conquistas</h3>
+    <div id="conquistas"></div>
   </div>
 
-  <!-- Conquistas -->
   <div class="card">
-    <div class="card-title">🏆 Conquistas Desbloqueadas</div>
-    <div id="conquistas" class="badges-wrap"></div>
+    <h3 style="margin-top:0;">📋 Histórico</h3>
+    <label for="filtro">Filtrar por data ou observação</label>
+    <input id="filtro" type="text" placeholder="Digite para filtrar..." oninput="atualizar()">
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Valor</th>
+          <th>Obs.</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody id="historico"></tbody>
+    </table>
   </div>
 
-  <!-- Histórico -->
   <div class="card">
-    <div class="card-title">
-      <span>📋 Histórico de Movimentações</span>
-      <small id="totalRegistros" style="color:var(--text-sec);"></small>
-    </div>
-    <div id="historico" class="historico-lista"></div>
-  </div>
-
-  <!-- Backup e Dados -->
-  <div class="card">
-    <div class="card-title">⚙️ Backup e Segurança</div>
+    <h3 style="margin-top:0;">💾 Backup e Dados</h3>
     <div class="grid-2">
-      <button class="btn laranja" style="margin-top:0;" onclick="exportarArquivo()">
-        📥 Baixar Backup
-      </button>
-      <button class="btn cinza" style="margin-top:0;" onclick="document.getElementById('importFile').click()">
-        📤 Restaurar Backup
-      </button>
+      <button class="laranja" onclick="exportar()">📤 Copiar Backup (JSON)</button>
+      <button class="azul" onclick="baixarJson()">⬇️ Baixar Arquivo .json</button>
     </div>
-    <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importarArquivo(event)">
 
-    <button class="btn vermelho" onclick="limparTudo()">
-      🗑 Zerar Todos os Dados
-    </button>
+    <label for="importArea">Colar JSON de backup para restaurar</label>
+    <textarea id="importArea" placeholder='Cole aqui o JSON exportado anteriormente...'></textarea>
+    <button class="cinza" onclick="importar()">📥 Importar Backup</button>
+
+    <button class="vermelho" onclick="abrirConfirmLimpar()">🗑 Limpar Tudo</button>
+    <div id="confirmLimpar" class="confirm-box">
+      <p style="margin:0 0 8px 0;font-weight:bold;">Tem certeza que deseja apagar todos os lançamentos e configurações?</p>
+      <div class="grid-2">
+        <button class="vermelho" style="margin-top:0;" onclick="confirmarLimpar()">Sim, apagar tudo</button>
+        <button class="cinza" style="margin-top:0;" onclick="fecharConfirmLimpar()">Cancelar</button>
+      </div>
+    </div>
   </div>
 
 </div>
@@ -533,409 +333,286 @@
 <div id="toast" class="toast"></div>
 
 <script>
-// Mantém compatibilidade total com seu histórico anterior ("dados99")
-let dados = JSON.parse(localStorage.getItem("dados99")) || [];
-let metaSalva = Number(localStorage.getItem("meta99")) || 5000;
+const STORAGE_DADOS = "dados99_v2";
+const STORAGE_CONFIG = "config99_v2";
 
-// Taxa base estimada 99Pay (110% do CDI ~ 14.4% a.a. bruto / ~11.8% líquido)
-const TAXA_ANUAL_LIQUIDA = 0.118;
-const TAXA_DIARIA = Math.pow(1 + TAXA_ANUAL_LIQUIDA, 1 / 252) - 1;
-const TAXA_MENSAL = Math.pow(1 + TAXA_ANUAL_LIQUIDA, 1 / 12) - 1;
+let dados = JSON.parse(localStorage.getItem(STORAGE_DADOS)) || [];
+let config = JSON.parse(localStorage.getItem(STORAGE_CONFIG)) || {
+  meta: 5000,
+  aportePadrao: 50,
+  taxaAnual: 0,
+  semanasProj: 52
+};
 
-// Inicializa data de hoje no campo opcional
-document.getElementById("dataManual").valueAsDate = new Date();
-
-// Carrega Tema
-if (localStorage.getItem("tema99") === "dark") {
-  document.body.classList.add("dark");
-  document.getElementById("btnTema").innerText = "☀️";
-}
-
-function alternarTema() {
-  document.body.classList.toggle("dark");
-  const isDark = document.body.classList.contains("dark");
-  localStorage.setItem("tema99", isDark ? "dark" : "light");
-  document.getElementById("btnTema").innerText = isDark ? "☀️" : "🌙";
-  desenharGrafico();
-}
-
-function mostrarToast(msg) {
+function mostrarToast(msg){
   const t = document.getElementById("toast");
-  t.innerText = msg;
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2800);
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(mostrarToast._timer);
+  mostrarToast._timer = setTimeout(() => { t.style.display = "none"; }, 2600);
 }
 
-function salvar() {
-  localStorage.setItem("dados99", JSON.stringify(dados));
+function salvar(){
+  localStorage.setItem(STORAGE_DADOS, JSON.stringify(dados));
+  localStorage.setItem(STORAGE_CONFIG, JSON.stringify(config));
 }
 
-function moeda(v) {
-  return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+function moeda(v){
+  return (Number(v) || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
 }
 
-function formatarDataBR(isoDate) {
-  if (!isoDate) return new Date().toLocaleDateString('pt-BR');
-  const [ano, mes, dia] = isoDate.split("-");
-  return `${dia}/${mes}/${ano}`;
+function lerConfigDaTela(){
+  config.meta = Number(document.getElementById("meta").value) || 5000;
+  config.aportePadrao = Math.max(0.01, Number(document.getElementById("aportePadrao").value) || 50);
+  config.taxaAnual = Math.max(0, Number(document.getElementById("taxaAnual").value) || 0);
+  config.semanasProj = Math.min(520, Math.max(1, parseInt(document.getElementById("semanasProj").value, 10) || 52));
+  salvar();
+  atualizar();
 }
 
-function depositar50() {
+function aplicarConfigNaTela(){
+  document.getElementById("meta").value = String(config.meta);
+  document.getElementById("aportePadrao").value = config.aportePadrao;
+  document.getElementById("taxaAnual").value = config.taxaAnual;
+  document.getElementById("semanasProj").value = config.semanasProj;
+}
+
+function registrarLancamento(valor, obs){
   dados.push({
-    data: new Date().toLocaleDateString('pt-BR'),
-    valor: 50,
-    obs: "Aporte semanal padrão"
+    id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+    data: new Date().toLocaleDateString("pt-BR"),
+    valor: Number(valor),
+    obs: (obs || "").trim()
   });
   salvar();
   atualizar();
-  mostrarToast("✅ + R$ 50,00 adicionados com sucesso!");
+  mostrarToast("Depósito de " + moeda(valor) + " registrado.");
 }
 
-function adicionarValor() {
-  let valor = parseFloat(document.getElementById("valor").value);
-  let tipo = document.getElementById("tipo").value;
-  let obs = document.getElementById("obs").value.trim();
-  let dataInput = document.getElementById("dataManual").value;
+function depositarPadrao(){
+  registrarLancamento(config.aportePadrao, "Aporte semanal");
+}
 
-  if (isNaN(valor) || valor <= 0) {
-    alert("Informe um valor válido maior que zero.");
+function adicionarValor(){
+  const inputValor = document.getElementById("valor");
+  const inputObs = document.getElementById("obs");
+  const valor = parseFloat(inputValor.value);
+
+  if(isNaN(valor) || valor <= 0){
+    mostrarToast("Informe um valor maior que zero.");
     return;
   }
 
-  if (tipo === "saida") {
-    valor = -Math.abs(valor);
-    if (!obs) obs = "Retirada";
-  } else {
-    if (!obs) obs = "Aporte extra";
-  }
+  registrarLancamento(valor, inputObs.value);
+  inputValor.value = "";
+  inputObs.value = "";
+}
 
-  dados.push({
-    data: formatarDataBR(dataInput),
-    valor: valor,
-    obs: obs
-  });
-
-  document.getElementById("valor").value = "";
-  document.getElementById("obs").value = "";
+function excluir(id){
+  dados = dados.filter(item => item.id !== id);
   salvar();
   atualizar();
-  mostrarToast(valor > 0 ? `✅ + ${moeda(valor)} registrado!` : `🔻 ${moeda(valor)} registrado!`);
+  mostrarToast("Lançamento removido.");
 }
 
-function excluir(indice) {
-  if (confirm("Deseja realmente excluir este lançamento?")) {
-    dados.splice(indice, 1);
-    salvar();
-    atualizar();
-    mostrarToast("🗑 Lançamento removido.");
-  }
+function mensagemSemana(){
+  const dia = new Date().getDay();
+  const aporteFmt = moeda(config.aportePadrao);
+  let texto = "💪 Continue firme na meta.";
+
+  if(dia === 1) texto = `🔔 Faltam 2 dias para depositar ${aporteFmt}`;
+  else if(dia === 2) texto = `🔔 Falta 1 dia para depositar ${aporteFmt}`;
+  else if(dia === 3) texto = `✅ Hoje é dia de depositar ${aporteFmt}`;
+
+  document.getElementById("alerta").textContent = texto;
 }
 
-function mensagemSemana() {
-  let dia = new Date().getDay();
-  let hojeStr = new Date().toLocaleDateString('pt-BR');
-  let jaDepositouHoje = dados.some(d => d.data === hojeStr && d.valor > 0);
-  let texto = "";
-
-  if (jaDepositouHoje) {
-    texto = "🎉 Parabéns! Você já fez seu aporte hoje!";
-  } else if (dia === 1) {
-    texto = "🔔 Segunda-feira: Faltam 2 dias para o aporte de R$ 50";
-  } else if (dia === 2) {
-    texto = "🔔 Terça-feira: Falta 1 dia para o aporte de R$ 50";
-  } else if (dia === 3) {
-    texto = "✅ Hoje é Quarta-feira! Dia oficial de depositar R$ 50";
-  } else {
-    texto = "💪 Mantenha o foco! Cada real na 99Pay trabalha por você.";
-  }
-
-  document.getElementById("alerta").innerHTML = texto;
-}
-
-function configurarMetaInicial() {
-  const select = document.getElementById("metaSelect");
-  const customInput = document.getElementById("metaCustom");
-  const opcoesPadrao = ["1000", "2500", "5000", "10000", "20000"];
-
-  if (opcoesPadrao.includes(String(metaSalva))) {
-    select.value = String(metaSalva);
-    customInput.style.display = "none";
-  } else {
-    select.value = "custom";
-    customInput.style.display = "block";
-    customInput.value = metaSalva;
-  }
-}
-
-function mudarMetaSelect() {
-  const val = document.getElementById("metaSelect").value;
-  const customInput = document.getElementById("metaCustom");
-
-  if (val === "custom") {
-    customInput.style.display = "block";
-    customInput.focus();
-  } else {
-    customInput.style.display = "none";
-    metaSalva = Number(val);
-    localStorage.setItem("meta99", metaSalva);
-    atualizar();
-  }
-}
-
-function salvarMetaCustom() {
-  const val = Number(document.getElementById("metaCustom").value);
-  if (val > 0) {
-    metaSalva = val;
-    localStorage.setItem("meta99", metaSalva);
-    atualizar();
-  }
-}
-
-function criarConquistas(total) {
-  const marcos = [
-    { valor: 100, titulo: "🌱 R$ 100" },
-    { valor: 500, titulo: "🥉 R$ 500" },
-    { valor: 1000, titulo: "🥈 R$ 1.000" },
-    { valor: 2500, titulo: "🥇 R$ 2.500" },
-    { valor: 5000, titulo: "💎 R$ 5.000 (Teto 99Pay)" },
-    { valor: 10000, titulo: "🚀 R$ 10.000" },
-    { valor: 20000, titulo: "👑 R$ 20.000" }
-  ];
-
-  let html = "";
-  marcos.forEach(m => {
-    let classe = total >= m.valor ? "badge desbloqueada" : "badge";
-    html += `<span class="${classe}">${m.titulo}</span>`;
-  });
-
+function criarConquistas(total){
+  const marcos = [500, 1000, 2500, 5000, 10000, 20000];
+  const html = marcos.map(m => {
+    const alcancado = total >= m;
+    return `<span class="badge ${alcancado ? "" : "badge-lock"}">${alcancado ? "🏆 " : "🔒 "}${moeda(m)}</span>`;
+  }).join("");
   document.getElementById("conquistas").innerHTML = html;
 }
 
-function desenharGrafico() {
-  const canvas = document.getElementById("grafico");
-  const ctx = canvas.getContext("2d");
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
+function calcularProjecao(total){
+  const semanas = config.semanasProj;
+  const aporte = config.aportePadrao;
+  const taxaSemanal = config.taxaAnual > 0
+    ? Math.pow(1 + config.taxaAnual / 100, 1 / 52) - 1
+    : 0;
 
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  ctx.scale(dpr, dpr);
-
-  const w = rect.width;
-  const h = rect.height;
-  ctx.clearRect(0, 0, w, h);
-
-  if (dados.length === 0) {
-    ctx.fillStyle = "#888";
-    ctx.font = "14px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("Faça seu primeiro aporte para ver o gráfico", w / 2, h / 2);
-    return;
+  let saldo = total;
+  for(let i = 0; i < semanas; i++){
+    saldo = saldo * (1 + taxaSemanal) + aporte;
   }
 
-  let acumulado = 0;
-  let pontos = dados.map(d => {
-    acumulado += d.valor;
-    return acumulado;
-  });
+  const totalAportadoFuturo = total + (semanas * aporte);
+  const jurosEstimados = Math.max(0, saldo - totalAportadoFuturo);
 
-  if (pontos.length === 1) pontos = [0, pontos[0]];
+  let semanasParaMeta = null;
+  if(total >= config.meta){
+    semanasParaMeta = 0;
+  } else {
+    let sim = total;
+    let s = 0;
+    while(sim < config.meta && s < 2600){
+      sim = sim * (1 + taxaSemanal) + aporte;
+      s++;
+    }
+    if(sim >= config.meta) semanasParaMeta = s;
+  }
 
-  const maxVal = Math.max(...pontos, 10);
-  const minVal = Math.min(...pontos, 0);
-  const padX = 15;
-  const padY = 20;
-  const areaW = w - padX * 2;
-  const areaH = h - padY * 2;
+  let html = `<p style="margin:0;">Em <b>${semanas} semanas</b> aportando <b>${moeda(aporte)}/semana</b>, o saldo estimado será de <b>${moeda(saldo)}</b> (sendo <b>${moeda(totalAportadoFuturo)}</b> em aportes`;
+  if(config.taxaAnual > 0){
+    html += ` + <b>${moeda(jurosEstimados)}</b> de juros estimados a ${config.taxaAnual}% a.a.`;
+  }
+  html += `).</p>`;
 
-  // Gradiente abaixo da linha
-  const grad = ctx.createLinearGradient(0, padY, 0, h - padY);
-  grad.addColorStop(0, "rgba(0, 166, 80, 0.35)");
-  grad.addColorStop(1, "rgba(0, 166, 80, 0.0)");
+  if(semanasParaMeta === 0){
+    html += `<p style="margin:6px 0 0 0;color:var(--verde);font-weight:bold;">🎉 Você já atingiu a meta de ${moeda(config.meta)}!</p>`;
+  } else if(semanasParaMeta !== null){
+    html += `<p style="margin:6px 0 0 0;color:var(--muted);">No ritmo atual, você atinge ${moeda(config.meta)} em cerca de <b>${semanasParaMeta} semanas</b>.</p>`;
+  }
 
-  ctx.beginPath();
-  pontos.forEach((val, i) => {
-    const x = padX + (i / (pontos.length - 1)) * areaW;
-    const y = padY + areaH - ((val - minVal) / (maxVal - minVal || 1)) * areaH;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-
-  // Preenche área
-  ctx.lineTo(padX + areaW, h - padY);
-  ctx.lineTo(padX, h - padY);
-  ctx.closePath();
-  ctx.fillStyle = grad;
-  ctx.fill();
-
-  // Linha principal
-  ctx.beginPath();
-  pontos.forEach((val, i) => {
-    const x = padX + (i / (pontos.length - 1)) * areaW;
-    const y = padY + areaH - ((val - minVal) / (maxVal - minVal || 1)) * areaH;
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  });
-  ctx.strokeStyle = "#00a650";
-  ctx.lineWidth = 3;
-  ctx.stroke();
-
-  // Pontos
-  pontos.forEach((val, i) => {
-    const x = padX + (i / (pontos.length - 1)) * areaW;
-    const y = padY + areaH - ((val - minVal) / (maxVal - minVal || 1)) * areaH;
-    ctx.beginPath();
-    ctx.arc(x, y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#00a650";
-    ctx.fill();
-  });
+  document.getElementById("projecao").innerHTML = html;
 }
 
-function atualizar() {
+function atualizar(){
+  document.getElementById("lbl-aporte").textContent = moeda(config.aportePadrao);
   mensagemSemana();
 
-  let total = 0;
-  let aportesPositivos = [];
+  const total = dados.reduce((acc, x) => acc + (Number(x.valor) || 0), 0);
+  document.getElementById("total").textContent = moeda(total);
 
-  dados.forEach(x => {
-    total += x.valor;
-    if (x.valor > 0) aportesPositivos.push(x.valor);
-  });
+  const media = dados.length > 0 ? total / dados.length : 0;
+  document.getElementById("resumo-extra").textContent =
+    `${dados.length} lançamento(s) • Ticket médio: ${moeda(media)}`;
 
-  if (total < 0) total = 0;
+  const meta = config.meta;
+  const falta = Math.max(0, meta - total);
+  const perc = Math.min(100, meta > 0 ? (total / meta) * 100 : 0);
 
-  document.getElementById("total").innerText = moeda(total);
-
-  // Rendimento estimado 99Pay
-  document.getElementById("rendDia").innerText = "+ " + moeda(total * TAXA_DIARIA);
-  document.getElementById("rendMes").innerText = "+ " + moeda(total * TAXA_MENSAL);
-  document.getElementById("rendAno").innerText = "+ " + moeda(total * TAXA_ANUAL_LIQUIDA);
-
-  // Meta
-  let meta = metaSalva;
-  let falta = Math.max(0, meta - total);
-  let perc = Math.min(100, (total / meta) * 100);
-
-  document.getElementById("percTexto").innerText = perc.toFixed(1) + "%";
+  document.getElementById("faltam").textContent =
+    `Faltam ${moeda(falta)} para atingir ${moeda(meta)} (${perc.toFixed(1)}%).`;
   document.getElementById("barra").style.width = perc + "%";
-  document.getElementById("faltam").innerText = falta === 0
-    ? "🎉 Meta atingida!"
-    : "Faltam " + moeda(falta);
 
-  let semanasFaltando = Math.ceil(falta / 50);
-  document.getElementById("previsaoMeta").innerText = falta > 0
-    ? `~${semanasFaltando} sem. (R$ 50/sem)`
-    : "Parabéns!";
+  calcularProjecao(total);
 
-  // Projeção com juros compostos (52 semanas de R$ 50)
-  let saldoSimulado = total;
-  let taxaSemanal = Math.pow(1 + TAXA_ANUAL_LIQUIDA, 1 / 52) - 1;
-  for (let s = 0; s < 52; s++) {
-    saldoSimulado = (saldoSimulado + 50) * (1 + taxaSemanal);
-  }
-  let semJuros = total + (52 * 50);
-  let lucroJuros = saldoSimulado - semJuros;
-
-  document.getElementById("projecao").innerHTML = `
-    Mantendo <b>R$ 50,00 por semana</b> durante 1 ano:<br>
-    • Total investido do bolso: <b>${moeda(semJuros)}</b><br>
-    • Lucro estimado em rendimentos: <b style="color:var(--primary)">+ ${moeda(lucroJuros)}</b><br>
-    • Saldo final estimado: <b style="font-size:17px; color:var(--primary)">${moeda(saldoSimulado)}</b>
-  `;
-
-  // Estatísticas
-  let qtd = aportesPositivos.length;
-  let somaPos = aportesPositivos.reduce((a, b) => a + b, 0);
-  let media = qtd > 0 ? somaPos / qtd : 0;
-  let maior = qtd > 0 ? Math.max(...aportesPositivos) : 0;
-
-  document.getElementById("statQtd").innerText = qtd;
-  document.getElementById("statMedia").innerText = moeda(media);
-  document.getElementById("statMaior").innerText = moeda(maior);
+  document.getElementById("sequencia").innerHTML =
+    `<p style="margin:0;">Total de depósitos registrados: <b>${dados.length}</b></p>`;
 
   criarConquistas(total);
 
-  // Histórico
-  const lista = document.getElementById("historico");
-  document.getElementById("totalRegistros").innerText = `${dados.length} registros`;
-  lista.innerHTML = "";
+  const filtro = (document.getElementById("filtro").value || "").toLowerCase().trim();
+  const tbody = document.getElementById("historico");
+  tbody.innerHTML = "";
 
-  if (dados.length === 0) {
-    lista.innerHTML = `<p style="text-align:center; color:var(--text-sec); font-size:14px;">Nenhum lançamento registrado ainda.</p>`;
-  } else {
-    dados.slice().reverse().forEach((item, index) => {
-      let real = dados.length - 1 - index;
-      let isPos = item.valor >= 0;
-      let obsTexto = item.obs ? ` • ${item.obs}` : "";
+  const filtrados = dados.filter(item => {
+    if(!filtro) return true;
+    const obs = (item.obs || "").toLowerCase();
+    const dt = (item.data || "").toLowerCase();
+    return obs.includes(filtro) || dt.includes(filtro);
+  });
 
-      lista.innerHTML += `
-        <div class="item-hist">
-          <div class="item-info">
-            <strong class="${isPos ? 'valor-pos' : 'valor-neg'}">
-              ${isPos ? '+' : ''} ${moeda(item.valor)}
-            </strong>
-            <small>📅 ${item.data}${obsTexto}</small>
-          </div>
-          <button class="btn-del" onclick="excluir(${real})" title="Excluir">✕</button>
-        </div>
-      `;
-    });
+  if(filtrados.length === 0){
+    tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">Nenhum lançamento encontrado.</td></tr>`;
+    return;
   }
 
-  desenharGrafico();
+  filtrados.slice().reverse().forEach(item => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${item.data}</td>
+      <td><b>${moeda(item.valor)}</b></td>
+      <td>${item.obs ? item.obs.replace(/</g, "&lt;") : "—"}</td>
+      <td><button class="vermelho btn-sm" onclick="excluir('${item.id}')">X</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
 }
 
-function exportarArquivo() {
-  const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
+function exportar(){
+  const texto = JSON.stringify({ dados, config }, null, 2);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto)
+      .then(() => mostrarToast("Backup copiado para a área de transferência."))
+      .catch(() => {
+        document.getElementById("importArea").value = texto;
+        mostrarToast("Copie o JSON diretamente da caixa de texto.");
+      });
+  } else {
+    document.getElementById("importArea").value = texto;
+    mostrarToast("Copie o JSON diretamente da caixa de texto.");
+  }
+}
+
+function baixarJson(){
+  const blob = new Blob([JSON.stringify({ dados, config }, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  const hoje = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `backup-99pay-${hoje}.json`;
+  a.download = "backup-99pay.json";
   a.click();
   URL.revokeObjectURL(url);
-  mostrarToast("📥 Arquivo de backup baixado!");
+  mostrarToast("Arquivo backup-99pay.json baixado.");
 }
 
-function importarArquivo(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    try {
-      const importado = JSON.parse(e.target.result);
-      if (Array.isArray(importado)) {
-        if (confirm(`Deseja restaurar ${importado.length} lançamentos? Isso substituirá os dados atuais.`)) {
-          dados = importado;
-          salvar();
-          atualizar();
-          mostrarToast("✅ Backup restaurado com sucesso!");
-        }
-      } else {
-        alert("Arquivo de backup inválido.");
+function importar(){
+  const raw = document.getElementById("importArea").value.trim();
+  if(!raw){
+    mostrarToast("Cole um JSON válido primeiro.");
+    return;
+  }
+  try{
+    const parsed = JSON.parse(raw);
+    if(Array.isArray(parsed)){
+      dados = parsed;
+    } else if(parsed && Array.isArray(parsed.dados)){
+      dados = parsed.dados;
+      if(parsed.config){
+        config = { ...config, ...parsed.config };
+        aplicarConfigNaTela();
       }
-    } catch (err) {
-      alert("Erro ao ler o arquivo JSON.");
+    } else {
+      mostrarToast("Formato de backup inválido.");
+      return;
     }
-  };
-  reader.readAsText(file);
-  event.target.value = "";
-}
-
-function limparTudo() {
-  if (confirm("⚠️ Tem certeza que deseja apagar TODOS os registros? Recomendamos baixar um backup antes.")) {
-    dados = [];
     salvar();
     atualizar();
-    mostrarToast("🗑 Todos os dados foram apagados.");
+    mostrarToast("Backup importado com sucesso.");
+  } catch(e){
+    mostrarToast("JSON inválido. Verifique o conteúdo.");
   }
 }
 
-window.addEventListener("resize", desenharGrafico);
-configurarMetaInicial();
+function abrirConfirmLimpar(){
+  document.getElementById("confirmLimpar").style.display = "block";
+}
+
+function fecharConfirmLimpar(){
+  document.getElementById("confirmLimpar").style.display = "none";
+}
+
+function confirmarLimpar(){
+  dados = [];
+  salvar();
+  fecharConfirmLimpar();
+  atualizar();
+  mostrarToast("Todos os lançamentos foram apagados.");
+}
+
+["meta", "aportePadrao", "taxaAnual", "semanasProj"].forEach(id => {
+  document.getElementById(id).addEventListener("change", lerConfigDaTela);
+});
+
+aplicarConfigNaTela();
 atualizar();
 </script>
 
 </body>
-</html>
+    </html>
